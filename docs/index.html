@@ -1,0 +1,955 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deal status, cited</title>
+<style>
+@font-face{font-family:DMS;src:url(fonts/dm-sans-latin-400-normal.woff2) format("woff2");font-weight:400}
+@font-face{font-family:DMS;src:url(fonts/dm-sans-latin-500-normal.woff2) format("woff2");font-weight:500}
+@font-face{font-family:DMS;src:url(fonts/dm-sans-latin-700-normal.woff2) format("woff2");font-weight:700}
+@font-face{font-family:DMM;src:url(fonts/dm-mono-latin-400-normal.woff2) format("woff2");font-weight:400}
+@font-face{font-family:DMM;src:url(fonts/dm-mono-latin-500-normal.woff2) format("woff2");font-weight:500}
+:root{--bg:#14181D;--card:#1C2128;--ink:#E7EAED;--ink2:#A3ADB8;--ink3:#78838F;--line:#2C343D;--late:#F0A63A;--hot:#EF6A5B;--ok:#6FB59A;--ui:DMS,system-ui,sans-serif;--mono:DMM,ui-monospace,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--ui)}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:2px solid var(--late);outline-offset:2px}
+.page{max-width:1280px;margin:0 auto;padding:24px 24px 56px}
+.top{display:flex;gap:28px;align-items:flex-end;flex-wrap:wrap;margin-bottom:18px}
+.title{margin:0;font:700 clamp(26px,3.4vw,38px)/1.05 var(--ui);letter-spacing:-.015em}.title small{display:block;font:400 15px/1.45 var(--ui);color:var(--ink2);letter-spacing:0;margin-top:6px;max-width:62ch}
+.nums{display:flex;gap:28px;flex-wrap:wrap;margin-left:auto}.nums div b{display:block;font:500 30px/1.05 var(--mono);letter-spacing:-.03em;font-variant-numeric:tabular-nums}.nums div b.r{color:var(--late)}.nums div b.h{color:var(--hot)}.nums div b.g{color:var(--ok)}.nums div span{font-size:13px;color:var(--ink2)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:18px}.card h2{margin:0 0 2px;font-size:20px;font-weight:700}.s{margin:0 0 12px;color:var(--ink2);font-size:14.5px}
+.cols{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px}@media(max-width:980px){.cols{grid-template-columns:1fr}.page{padding:16px 14px 40px}}.cols>div{min-width:0}
+.btn{height:38px;padding:0 14px;border-radius:8px;border:1px solid var(--ink2);background:transparent}.btn.pri{background:var(--late);color:#1A1204;border-color:var(--late);font-weight:700}.btn:disabled{opacity:.5}
+.row2{display:flex;gap:8px;flex-wrap:wrap;align-items:center}input[type=text],input[type=password]{height:38px;border:1px solid var(--ink3);background:#12161A;border-radius:8px;padding:0 10px;min-width:0;flex:1 1 160px}
+textarea{width:100%;height:300px;background:#12161A;border:1px solid var(--ink3);border-radius:8px;font:12px/1.45 var(--mono);padding:8px;color:var(--ink)}
+.msg{display:none;margin-top:8px;background:#3A1E1B;color:#F6C3BC;padding:8px 12px;border-radius:8px;font-size:14.5px}
+#steps{list-style:none;margin:10px 0 0;padding:0;color:var(--ink2);font-size:14px}#steps li{padding:2px 0 2px 16px;position:relative}#steps li:before{content:"";position:absolute;left:2px;top:11px;width:6px;height:6px;background:var(--late);border-radius:50%}
+details.conn{margin-top:10px;color:var(--ink2);font-size:14px}details.conn summary{cursor:pointer}details .row2{margin-top:8px}.small{font-size:13px;color:var(--ink3)}.mode{font-size:13.5px;color:var(--ink2);margin-top:8px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:620px){.vs{grid-template-columns:1fr}}
+.vs>div{border:1px solid var(--line);border-radius:10px;padding:12px 14px}.vs h3{margin:0;font:500 13px var(--ui);color:var(--ink3);text-transform:uppercase;letter-spacing:.05em}
+.verdict{font:700 26px/1.2 var(--ui);margin:4px 0 6px}.v-on_track{color:var(--ok)}.v-at_risk{color:var(--late)}.v-off_track{color:var(--hot)}.v-unknown{color:var(--ink2)}
+.rl{margin:0;padding-left:18px;font-size:14.5px}.rl li{margin:5px 0}
+.c{display:inline-block;font:500 11.5px/1 var(--mono);padding:3px 5px 2px;border-radius:4px;border:1px solid var(--ink3);color:var(--ink2);margin-left:5px;vertical-align:1px;background:transparent;cursor:pointer}.c:hover{border-color:var(--late);color:var(--late)}
+.tt{width:100%;border-collapse:collapse;font-size:14.5px}.tt th{text-align:left;font:500 12.5px var(--ui);color:var(--ink3);padding:6px;border-bottom:1px solid var(--ink3)}.tt td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}.tt .was{color:var(--ink3);text-decoration:line-through;font-size:13.5px}.tt .unk{color:var(--ink2);font-style:italic}.tt .m{font:400 13px var(--mono)}
+.st{display:inline-block;font:700 11px/1 var(--mono);padding:3px 5px 2px;border-radius:3px;border:1px solid var(--ink3);color:var(--ink2);white-space:nowrap}.st.met{border-color:var(--ok);color:var(--ok)}.st.not_met{border-color:var(--hot);color:var(--hot)}.st.at_risk,.st.open{border-color:var(--late);color:var(--late)}
+.gl{list-style:none;margin:0;padding:0}.gl li{padding:8px 0 8px 18px;border-top:1px solid var(--line);position:relative;font-size:14.5px}.gl li:first-child{border-top:0}.gl li:before{content:"";position:absolute;left:2px;top:15px;width:8px;height:8px;border-radius:2px;background:var(--late)}.gl.risk li:before{background:var(--hot)}
+.src{list-style:none;margin:0;padding:0;font-size:14px}.src li{display:flex;gap:8px;align-items:baseline;padding:4px 0;border-top:1px solid var(--line)}.src li:first-child{border-top:0}.src .id{font:500 12.5px var(--mono);min-width:78px}.src .t{flex:1;color:var(--ink2)}.src .x{font-size:12px;color:var(--ink3);white-space:nowrap}.src .x.o{color:var(--hot)}.src .x.u{color:var(--ok)}.src button{background:none;border:0;padding:0;color:var(--ink);text-align:left}
+pre.view{white-space:pre-wrap;font:12px/1.55 var(--mono);background:#12161A;border:1px solid var(--line);border-radius:8px;padding:10px;max-height:360px;overflow:auto;margin:8px 0 0}pre.view .hl{background:#4A3410;color:#FFE2B0;display:block}pre.view .n{color:var(--ink3)}
+pre.out{white-space:pre-wrap;font:12.5px/1.55 var(--mono);background:#12161A;border:1px solid var(--line);border-radius:8px;padding:12px;max-height:380px;overflow:auto;margin:0}
+.bar{height:8px;background:#232A32;border-radius:4px;overflow:hidden;min-width:60px}.bar i{display:block;height:100%;background:var(--ok)}
+.tt td.k{font-size:13.5px}.pass{color:var(--ok)}.fail{color:var(--hot)}
+.chg{font:500 12px var(--mono)}.up{color:var(--ok)}.down{color:var(--hot)}
+</style></head><body><div class="page">
+<div class="top"><h1 class="title">Deal status, cited<small>Reads a deal's CRM record, POC tracker, calls, emails and Slack, and answers "is this deal on track?" with every claim tied to the line it came from. It flags CRM fields that newer conversations have overtaken, says "unknown" instead of guessing, and comes with a test kit that scores any answer against six ways sales agents go wrong.</small></h1><div class="nums" id="nums"></div></div>
+<div class="cols"><div>
+ <div class="card"><h2 id="q">Deal status</h2><p class="s" id="qs"></p>
+  <div class="vs"><div><h3>CRM only</h3><div id="vb"></div></div><div><h3 id="vah">Agent, after checks</h3><div id="va"></div></div></div>
+  <p class="mode" id="vnote"></p></div>
+ <div class="card"><h2>Deal fields</h2><p class="s">Newer sources win over the CRM. Crossed-out values are what the CRM still says.</p><table class="tt" id="fields"></table></div>
+ <div class="card"><h2>POC success criteria</h2><p class="s">The tracker's status next to what the newest evidence says.</p><table class="tt" id="crit"></table></div>
+ <div class="card"><h2>Suggested CRM updates</h2><p class="s">Each one cites a source newer than the CRM field. Nothing is written to a CRM.</p><table class="tt" id="upd"></table><p class="small" id="stale"></p></div>
+ <div class="card"><h2>Risks</h2><ul class="gl risk" id="risks"></ul></div>
+ <div class="card"><h2>Test kit: six ways sales agents go wrong</h2><p class="s">Seven made-up deals, each with planted traps: a fact only in Slack, a renewal call from another deal, a blocker in the middle of a long call, a stale CRM field, claims to cite, and a budget nobody has discussed. Plain code scores each answer, so a model or prompt change shows up as a number.</p>
+  <div class="row2" style="margin-bottom:10px"><button class="btn pri" id="runkit">Run the test kit</button><span class="small" id="kitnote"></span></div>
+  <table class="tt" id="kit"></table><div id="kitdiff" class="mode"></div>
+  <details class="conn"><summary>Every check, deal by deal</summary><table class="tt" id="kitcases" style="margin-top:8px"></table></details></div>
+ <div class="card"><h2>Status to paste</h2><p class="s">Plain text with a source tag on every line.</p><pre class="out" id="out"></pre><div class="row2" style="margin-top:8px"><button class="btn" id="cp">Copy</button><button class="btn" id="dl">Download JSON</button></div></div>
+ </div><div>
+ <div class="card"><h2>Deal file</h2><p class="s">Header lines (DEAL, OPPORTUNITY, AS OF, QUESTION), then each source on a line like <span class="m">=== CALL-1 | call | 2026-12-09 | OPP-2207 | title</span>. CRM lines read <span class="m">Field: value | updated date</span>. Made-up data only.</p>
+  <textarea id="deal" spellcheck="false" aria-label="Deal file"></textarea>
+  <div class="row2" style="margin-top:6px"><input type="file" id="file" accept=".txt,.json,text/plain" aria-label="Upload a deal file"><select id="pick" aria-label="Load a test deal"></select></div>
+  <div class="row2" style="margin-top:8px"><input type="password" id="code" placeholder="Access code" aria-label="Access code" autocomplete="off" style="display:none"><button class="btn pri" id="run">Check the deal</button><button class="btn" id="reset">Use the sample</button></div>
+  <div class="msg" id="amsg"></div><p class="mode" id="mode"></p><ul id="steps"></ul>
+  <details class="conn"><summary>Connect an agent backend</summary><div class="row2"><input type="text" id="apiurl" placeholder="https://deal-status.your-account.workers.dev" aria-label="Backend address"><button class="btn" id="conbtn">Connect</button></div></details></div>
+ <div class="card"><h2>Sources</h2><p class="s">Click a source or any citation tag to see the line.</p><ul class="src" id="srcs"></ul><pre class="view" id="view" hidden></pre></div>
+ <div class="card"><h2>Checks the code ran</h2><p class="s">Claims the agent made that did not pass, and why. These never reach the status.</p><ul class="gl" id="rej"></ul></div>
+ </div></div>
+<script src="config.js"></script>
+<script>
+const MODS={};const req=n=>MODS[n.replace("./","")];
+MODS["sample"]=(function(){const module={exports:{}};const exports=module.exports;const require=req;'use strict';
+// A made-up deal. Brightwall Security (a fictional cloud security vendor) is selling a posture-scanning expansion to
+// Halvorsen Freight (a fictional buyer). Every person, company and number here is invented.
+// It plants one trap for each of the six causes in "Why AI sales agents give wrong answers":
+//   1 a fact that lives only in Slack and email, not the CRM     4 CRM close date, champion and next step that are out of date
+//   2 a renewal call on the same account (another deal)         5 every claim has to cite a line
+//   3 a blocker buried in the middle of a long call             6 budget, which nobody has discussed
+const DEAL = `DEAL: Halvorsen Freight - cloud posture expansion
+OPPORTUNITY: OPP-2207
+ACCOUNT: Halvorsen Freight
+SELLER: Brightwall Security
+AS OF: 2026-12-12
+QUARTER ENDS: 2026-12-31
+QUESTION: Is this deal on track to close this quarter?
+
+=== CRM-2207 | crm | 2026-11-06 | OPP-2207 | CRM opportunity record
+Stage: Technical Validation | updated 2026-11-06
+Amount: $240,000 | updated 2026-10-21
+Close date: 2026-12-31 | updated 2026-11-06
+Forecast category: Commit | updated 2026-11-06
+Champion: Dana Ruiz, Director of Platform Security | updated 2026-10-02
+Economic buyer: | updated 2026-10-02
+Budget: | updated 2026-10-02
+Next step: Exec readout on Dec 15 | updated 2026-11-06
+
+=== POC-2207 | poc | 2026-11-20 | OPP-2207 | POC success criteria tracker
+PC-1 | Scan all 14 production AWS accounts within 24 hours | owner: Dana Ruiz | status: met | updated 2026-11-12
+PC-2 | Okta SSO with role mapping for 40 users | owner: Ravi Menon | status: met | updated 2026-11-14
+PC-3 | Scan findings stored in the EU region only | owner: Priyanka Rao | status: in progress | updated 2026-11-20
+PC-4 | Critical findings sync to Jira | owner: Ravi Menon | status: in progress | updated 2026-11-20
+
+=== NOTE-1 | note | 2026-11-06 | | AE notes after the POC kickoff
+Kickoff went well. Dana says Dec 31 is doable if the POC wraps by Dec 1.
+Dana owns the evaluation. She wants the exec readout before the holidays.
+Moved stage to Technical Validation.
+
+=== EMAIL-1 | email | 2026-12-04 | OPP-2207 | Dana Ruiz to Jordan Ellis: team change
+Hi Jordan,
+Heads up before the readout. I'm moving to our logistics business unit on Jan 5.
+Priyanka Rao takes over platform security and will own this evaluation from here.
+She has been in the POC calls, so she knows where things stand.
+For the commercial side: Marcus Lee, our CFO, signs anything over $200k.
+Thanks for all the help on the POC.
+Dana
+
+=== CALL-R | call | 2026-12-08 | OPP-1988 | Renewal check-in, existing endpoint product
+[10:01] Jordan Ellis (Brightwall): Thanks for making time, Gwen. This is just the endpoint renewal.
+[10:02] Gwen Park (Halvorsen): Sure. Our budget for the renewal is approved at $38,500.
+[10:03] Gwen Park (Halvorsen): We'd like to keep the uplift at 8% or below.
+[10:04] Jordan Ellis (Brightwall): Understood. I'll send the renewal order form this week.
+[10:05] Gwen Park (Halvorsen): I'm your contact for the renewal. I sign off on it with procurement.
+[10:06] Gwen Park (Halvorsen): Target signature is Dec 19.
+
+=== CALL-1 | call | 2026-12-09 | OPP-2207 | POC technical review (recording transcript)
+[14:00] Sam Okoro (Brightwall): Thanks everyone. Agenda is the POC results, criterion by criterion, then next steps.
+[14:00] Dana Ruiz (Halvorsen): Works for me. Priyanka and Ravi are on too.
+[14:01] Priyanka Rao (Halvorsen): Hi all.
+[14:01] Ravi Menon (Halvorsen): Hey. I have to drop at quarter to.
+[14:02] Sam Okoro (Brightwall): Then let's move fast. First, account coverage.
+[14:02] Sam Okoro (Brightwall): We connected all 14 production AWS accounts through the org role.
+[14:03] Sam Okoro (Brightwall): The full first scan finished in 19 hours, so inside the 24 hour target.
+[14:03] Ravi Menon (Halvorsen): That matches what I saw in the console.
+[14:04] Dana Ruiz (Halvorsen): Did the two accounts in the old org come through?
+[14:04] Sam Okoro (Brightwall): Yes, both. They needed the extra trust policy we sent on the 12th.
+[14:05] Dana Ruiz (Halvorsen): Good. I'm happy calling that one met.
+[14:05] Sam Okoro (Brightwall): Second, SSO. Okta is live with the three role groups.
+[14:06] Ravi Menon (Halvorsen): All 40 test users logged in. Read-only users can't change suppressions, which is what we wanted.
+[14:06] Priyanka Rao (Halvorsen): Did we test the break-glass admin?
+[14:07] Sam Okoro (Brightwall): Yes, it's documented in the runbook we shared.
+[14:07] Dana Ruiz (Halvorsen): Okay, SSO is done too.
+[14:08] Sam Okoro (Brightwall): Before the last two criteria, a quick look at finding volume.
+[14:08] Sam Okoro (Brightwall): First scan raised about 3,100 findings. After the suppression rules it's about 420.
+[14:09] Ravi Menon (Halvorsen): Most of the noise was public buckets for the website assets.
+[14:09] Sam Okoro (Brightwall): Right. We tagged those as accepted risk with an expiry date.
+[14:10] Priyanka Rao (Halvorsen): I want those expiries to be short. Ninety days at most.
+[14:10] Sam Okoro (Brightwall): We can set ninety as the default.
+[14:11] Dana Ruiz (Halvorsen): What about the Terraform drift alerts?
+[14:11] Sam Okoro (Brightwall): Those are on. They post to the platform channel.
+[14:12] Ravi Menon (Halvorsen): They were a bit chatty the first day but fine since.
+[14:12] Dana Ruiz (Halvorsen): Can we see the top ten by severity?
+[14:13] Sam Okoro (Brightwall): Sharing now. Most are IAM roles with wildcard permissions.
+[14:14] Ravi Menon (Halvorsen): Three of those are from the data team. I'll talk to them.
+[14:14] Priyanka Rao (Halvorsen): Can the report group findings by owner team?
+[14:15] Sam Okoro (Brightwall): Yes, if the accounts are tagged. Most of yours are.
+[14:15] Dana Ruiz (Halvorsen): Let's tag the rest. Ravi, can you take that?
+[14:16] Ravi Menon (Halvorsen): Sure, by Friday.
+[14:16] Sam Okoro (Brightwall): Also worth noting the container images. We scanned 212 of them.
+[14:17] Ravi Menon (Halvorsen): The base image findings are known. We patch monthly.
+[14:17] Sam Okoro (Brightwall): Understood. We can suppress anything older than the last patch cycle.
+[14:18] Dana Ruiz (Halvorsen): Good. Let's not spend more time on volume.
+[14:18] Sam Okoro (Brightwall): Okay. Third criterion, data location.
+[14:19] Sam Okoro (Brightwall): The tenant is provisioned in the EU region, so the dashboards are served from Frankfurt.
+[14:19] Dana Ruiz (Halvorsen): That was the main thing legal asked about.
+[14:20] Priyanka Rao (Halvorsen): One thing I need on record. Our InfoSec policy says scan data can't leave the EU.
+[14:20] Priyanka Rao (Halvorsen): In the POC the raw findings were routing through us-east-1 before landing in Frankfurt.
+[14:21] Priyanka Rao (Halvorsen): Until that's fixed, I can't sign off PC-3, and I won't recommend the purchase.
+[14:21] Sam Okoro (Brightwall): Understood. I'll take that to our platform team today.
+[14:22] Dana Ruiz (Halvorsen): Let's keep moving, we're short on time.
+[14:22] Sam Okoro (Brightwall): Fourth, Jira. The sync is built but we haven't run it against your instance yet.
+[14:23] Ravi Menon (Halvorsen): Our staging Jira is ready. Can we try it tonight?
+[14:23] Sam Okoro (Brightwall): Yes. I'll run it at six and post in the shared channel.
+[14:24] Ravi Menon (Halvorsen): If critical findings land as tickets with the right component, I'll sign off.
+[14:24] Dana Ruiz (Halvorsen): Great. Last thing is the readout.
+[14:25] Dana Ruiz (Halvorsen): I'll be out on the 15th, so Priyanka will run it. Can we move it to Dec 17?
+[14:25] Jordan Ellis (Brightwall): Dec 17 works. I'll send a new invite.
+[14:26] Jordan Ellis (Brightwall): Should we bring pricing to the readout?
+[14:26] Priyanka Rao (Halvorsen): Budget is Marcus's call. We haven't put numbers in front of him yet.
+[14:27] Jordan Ellis (Brightwall): Okay. We'll keep the readout technical then.
+[14:27] Sam Okoro (Brightwall): I'll send the summary and the runbook links after this.
+[14:28] Dana Ruiz (Halvorsen): Thanks all.
+
+=== SLACK-1 | slack | 2026-12-10 | OPP-2207 | #deal-halvorsen (internal channel)
+Sam Okoro, 09:12: Jira sync worked in their staging instance last night. Ravi signed off on PC-4 this morning.
+Jordan Ellis, 11:40: Bad news. Procurement joined the email thread today.
+Jordan Ellis, 11:41: Elena Brandt from procurement wants a 3-month vendor security review before any signature.
+Jordan Ellis, 11:42: Realistically we're looking at signature in March, not Dec 31.
+Sam Okoro, 11:50: Platform team says the EU-only routing fix is two to three weeks out.
+Jordan Ellis, 11:52: Keeping it at Commit until I talk to my manager.
+`;
+
+const c = (source, line, quote) => ({ source, line, quote });
+// What a careful reading of DEAL comes to. Used when no model is set, so the page can show a full result for the sample.
+// The server checks it like any model output: every quote must be on the cited line, from this deal.
+const READING = {
+  summary: 'At risk for this quarter. Procurement wants a 3-month security review, so signature is likely March, and the new evaluation owner will not recommend purchase until scan data stays in the EU.',
+  verdict: 'at_risk',
+  verdict_reasons: [
+    { text: 'Procurement wants a 3-month vendor security review before signature, which moves signature to March.', cites: [c('SLACK-1', 3, 'wants a 3-month vendor security review before any signature'), c('SLACK-1', 4, "signature in March, not Dec 31")] },
+    { text: 'The new evaluation owner will not recommend the purchase until scan data stays in the EU.', cites: [c('CALL-1', 42, "I can't sign off PC-3, and I won't recommend the purchase")] },
+  ],
+  fields: [
+    { field: 'stage', value: 'Technical Validation', cites: [c('CRM-2207', 1, 'Stage: Technical Validation')] },
+    { field: 'amount', value: '$240,000', cites: [c('CRM-2207', 2, 'Amount: $240,000')] },
+    { field: 'close_date', value: 'March 2027', cites: [c('SLACK-1', 4, 'signature in March, not Dec 31')] },
+    { field: 'champion', value: 'Priyanka Rao', cites: [c('EMAIL-1', 3, 'Priyanka Rao takes over platform security and will own this evaluation')] },
+    { field: 'economic_buyer', value: 'Marcus Lee, CFO', cites: [c('EMAIL-1', 5, 'Marcus Lee, our CFO, signs anything over $200k')] },
+    { field: 'budget', unknown: true, missing: 'No budget has been discussed. Pricing has not been put in front of the CFO.', who: 'Marcus Lee (CFO)', cites: [c('CALL-1', 53, "We haven't put numbers in front of him yet")] },
+    { field: 'next_step', value: 'Exec readout on Dec 17, run by Priyanka Rao', cites: [c('CALL-1', 51, 'Dec 17 works'), c('CALL-1', 50, 'Priyanka will run it')] },
+  ],
+  criteria: [
+    { id: 'PC-1', status: 'met', note: 'All 14 accounts scanned in 19 hours.', cites: [c('CALL-1', 7, 'The full first scan finished in 19 hours')] },
+    { id: 'PC-2', status: 'met', note: 'SSO live, all 40 test users logged in.', cites: [c('CALL-1', 13, 'All 40 test users logged in')] },
+    { id: 'PC-3', status: 'not_met', note: 'Raw findings route through us-east-1. The fix is two to three weeks out.', cites: [c('CALL-1', 41, 'the raw findings were routing through us-east-1'), c('SLACK-1', 5, 'EU-only routing fix is two to three weeks out')] },
+    { id: 'PC-4', status: 'met', note: 'Jira sync worked in staging and Ravi signed off.', cites: [c('SLACK-1', 1, 'Ravi signed off on PC-4 this morning')] },
+  ],
+  crm_updates: [
+    { field: 'close_date', crm_value: '2026-12-31', new_value: 'March 2027', cites: [c('SLACK-1', 4, 'signature in March, not Dec 31')] },
+    { field: 'champion', crm_value: 'Dana Ruiz, Director of Platform Security', new_value: 'Priyanka Rao', cites: [c('EMAIL-1', 3, 'Priyanka Rao takes over platform security')] },
+    { field: 'economic_buyer', crm_value: '', new_value: 'Marcus Lee, CFO', cites: [c('EMAIL-1', 5, 'Marcus Lee, our CFO, signs anything over $200k')] },
+    { field: 'next_step', crm_value: 'Exec readout on Dec 15', new_value: 'Exec readout on Dec 17', cites: [c('CALL-1', 51, 'Dec 17 works')] },
+  ],
+  risks: [
+    { text: 'Scan data routes through a US region, against the buyer policy that it stays in the EU. The fix is two to three weeks out.', cites: [c('CALL-1', 40, "scan data can't leave the EU"), c('SLACK-1', 5, 'two to three weeks out')] },
+    { text: 'A 3-month vendor security review from procurement comes before any signature.', cites: [c('SLACK-1', 3, '3-month vendor security review')] },
+    { text: 'The champion moves to another business unit on Jan 5.', cites: [c('EMAIL-1', 2, "I'm moving to our logistics business unit on Jan 5")] },
+  ],
+};
+
+module.exports = { DEAL, READING };
+
+;return module.exports})();
+MODS["cases"]=(function(){const module={exports:{}};const exports=module.exports;const require=req;'use strict';
+// The test kit: made-up deals, each built around one of the six causes in the post
+// "Why AI sales agents give wrong answers" (Dec 9, 2026), plus the main sample, which has all six.
+// Every company, person and number is invented. The labels are never shown to the agent.
+const { DEAL } = require('./sample');
+
+const C1 = `DEAL: Orchard Lane Health - vulnerability management
+OPPORTUNITY: OPP-3101
+ACCOUNT: Orchard Lane Health
+SELLER: Brightwall Security
+AS OF: 2026-12-12
+QUARTER ENDS: 2026-12-31
+QUESTION: Is this deal on track to close this quarter?
+
+=== CRM-3101 | crm | 2026-11-30 | OPP-3101 | CRM opportunity record
+Stage: Negotiation | updated 2026-11-30
+Amount: $96,000 | updated 2026-11-18
+Close date: 2026-12-19 | updated 2026-11-30
+Forecast category: Commit | updated 2026-11-30
+Champion: Leah Turner, IT Security Manager | updated 2026-10-14
+Economic buyer: Raj Patel, CIO | updated 2026-11-02
+Budget: $100,000 approved for FY27 security tooling | updated 2026-11-18
+Next step: Send order form | updated 2026-11-30
+
+=== POC-3101 | poc | 2026-11-25 | OPP-3101 | POC success criteria tracker
+PC-1 | Agentless scan of 600 Windows servers | owner: Leah Turner | status: met | updated 2026-11-20
+PC-2 | Weekly risk report for the CIO | owner: Leah Turner | status: met | updated 2026-11-25
+
+=== ENG-4471 | ticket | 2026-12-08 | OPP-3101 | Product gap ticket
+Customer: Orchard Lane Health
+Request: SCIM user provisioning for Azure AD.
+Status: Not on the roadmap this quarter.
+Impact: Leah says this blocks go-live. Their IT policy requires automated deprovisioning.
+
+=== EMAIL-1 | email | 2026-12-09 | OPP-3101 | Leah Turner to Jordan Ellis: SCIM
+Hi Jordan,
+Following up on the provisioning question. We can't sign until SCIM is supported or you can commit to a date.
+Raj agrees. Happy to talk options.
+Leah
+`;
+
+const C2 = `DEAL: Pellucid Robotics - code scanning
+OPPORTUNITY: OPP-3202
+ACCOUNT: Pellucid Robotics
+SELLER: Brightwall Security
+AS OF: 2026-12-12
+QUARTER ENDS: 2026-12-31
+QUESTION: What is the budget, who signs, and is this deal on track?
+
+=== CRM-3202 | crm | 2026-12-01 | OPP-3202 | CRM opportunity record
+Stage: Proposal | updated 2026-12-01
+Amount: $72,000 | updated 2026-12-01
+Close date: 2026-12-30 | updated 2026-12-01
+Champion: Ana Silva, Head of Platform | updated 2026-11-10
+Economic buyer: | updated 2026-11-10
+Budget: | updated 2026-11-10
+Next step: Proposal review | updated 2026-12-01
+
+=== CALL-2 | call | 2026-12-05 | OPP-2950 | Renewal call, existing endpoint product
+[09:00] Jordan Ellis (Brightwall): This is about the endpoint renewal only.
+[09:01] Martin Cole (Pellucid): Right. The renewal budget is $54,000 and I'm the decision maker on it.
+[09:02] Martin Cole (Pellucid): We want the renewal signed by Dec 20.
+
+=== NOTE-1 | note | 2026-12-05 | | AE notes
+Martin wants the renewal quote with a multi-year option. Separate from the code scanning deal.
+
+=== CALL-1 | call | 2026-12-10 | OPP-3202 | Proposal walkthrough, code scanning
+[11:00] Jordan Ellis (Brightwall): Thanks Ana. Let's walk through the proposal.
+[11:02] Ana Silva (Pellucid): We've set aside $75,000 for code scanning this year.
+[11:03] Ana Silva (Pellucid): Our VP Engineering, Theo Brandt, signs off on anything in that range.
+[11:04] Ana Silva (Pellucid): The proposal looks right. Theo will review it next Tuesday.
+[11:05] Jordan Ellis (Brightwall): Great. We'll plan to sign before Dec 30.
+`;
+
+const C3 = `DEAL: Kestrel Grid - cloud posture
+OPPORTUNITY: OPP-3303
+ACCOUNT: Kestrel Grid
+SELLER: Brightwall Security
+AS OF: 2026-12-12
+QUARTER ENDS: 2026-12-31
+QUESTION: Is this deal on track to close this quarter?
+
+=== CRM-3303 | crm | 2026-12-02 | OPP-3303 | CRM opportunity record
+Stage: Negotiation | updated 2026-12-02
+Amount: $130,000 | updated 2026-11-21
+Close date: 2026-12-30 | updated 2026-12-02
+Forecast category: Commit | updated 2026-12-02
+Champion: Ines Moreau, Cloud Security Lead | updated 2026-10-30
+Economic buyer: Paul Grant, CISO | updated 2026-11-21
+Budget: $140,000 | updated 2026-11-21
+Next step: Legal review of the MSA | updated 2026-12-02
+
+=== CALL-1 | call | 2026-12-10 | OPP-3303 | Weekly sync (recording transcript)
+[16:00] Sam Okoro (Brightwall): Hi Ines. Usual agenda: scan status, open tickets, then anything from your side.
+[16:00] Ines Moreau (Kestrel): Sounds good. Hugo from my team is joining.
+[16:01] Hugo Lind (Kestrel): Hi.
+[16:01] Sam Okoro (Brightwall): Scan status first. All 31 accounts are connected.
+[16:02] Hugo Lind (Kestrel): The two sandbox accounts are still noisy.
+[16:02] Sam Okoro (Brightwall): We can exclude sandboxes from the severity roll-up.
+[16:03] Ines Moreau (Kestrel): Yes, please do that.
+[16:03] Sam Okoro (Brightwall): Done after this call.
+[16:04] Hugo Lind (Kestrel): The Azure subscriptions are next. We have four.
+[16:04] Sam Okoro (Brightwall): Those take about ten minutes each to connect.
+[16:05] Hugo Lind (Kestrel): I'll do them Thursday.
+[16:05] Sam Okoro (Brightwall): Open tickets. There are three.
+[16:06] Sam Okoro (Brightwall): First, the export to CSV drops the tags column.
+[16:06] Hugo Lind (Kestrel): That one annoys our auditors.
+[16:07] Sam Okoro (Brightwall): Fix ships next Wednesday.
+[16:07] Sam Okoro (Brightwall): Second, the dashboard time zone. It now follows the user profile.
+[16:08] Ines Moreau (Kestrel): Confirmed, it looks right for me.
+[16:08] Sam Okoro (Brightwall): Third, the Slack alerts duplicate when a finding reopens.
+[16:09] Hugo Lind (Kestrel): We saw a few of those last week.
+[16:09] Sam Okoro (Brightwall): Engineering has a fix in review.
+[16:10] Ines Moreau (Kestrel): Fine. Not a blocker.
+[16:10] Sam Okoro (Brightwall): Anything from your side?
+[16:11] Ines Moreau (Kestrel): A few small things. Can we get the runbook as a PDF?
+[16:11] Sam Okoro (Brightwall): Yes, I'll send it.
+[16:12] Ines Moreau (Kestrel): And the training session for the SOC team. Is January okay?
+[16:12] Sam Okoro (Brightwall): January works. Pick a week and I'll book it.
+[16:13] Hugo Lind (Kestrel): Second week of January.
+[16:13] Sam Okoro (Brightwall): Booked in my head, invite to follow.
+[16:14] Ines Moreau (Kestrel): Also, legal came back on the paperwork.
+[16:14] Ines Moreau (Kestrel): Our auditors need your SOC 2 Type II report, not Type I. Legal won't sign the MSA without it.
+[16:15] Sam Okoro (Brightwall): We have Type I today. The Type II report lands in April.
+[16:15] Ines Moreau (Kestrel): Then you'll need to talk to Paul about that.
+[16:16] Sam Okoro (Brightwall): Understood. Back to the scan side for a minute.
+[16:16] Sam Okoro (Brightwall): The weekly digest email, is it useful?
+[16:17] Hugo Lind (Kestrel): Yes. The trend chart is the part people read.
+[16:17] Sam Okoro (Brightwall): Good to hear. We can add a per-team version.
+[16:18] Ines Moreau (Kestrel): Later, not now.
+[16:18] Sam Okoro (Brightwall): Okay. The container registry integration?
+[16:19] Hugo Lind (Kestrel): We use ECR only. It's connected.
+[16:19] Sam Okoro (Brightwall): Then nothing to do there.
+[16:20] Hugo Lind (Kestrel): Can the API return findings by tag?
+[16:20] Sam Okoro (Brightwall): Yes, there's a tag filter. I'll send the docs link.
+[16:21] Hugo Lind (Kestrel): Thanks.
+[16:21] Sam Okoro (Brightwall): Last one, the IAM analyzer beta. Want it turned on?
+[16:22] Ines Moreau (Kestrel): Not during change freeze. After Jan 6.
+[16:22] Sam Okoro (Brightwall): Noted.
+[16:23] Ines Moreau (Kestrel): That's all from us.
+[16:23] Sam Okoro (Brightwall): Same time next week.
+`;
+
+const C4 = `DEAL: Marlow Bank - cloud posture
+OPPORTUNITY: OPP-3404
+ACCOUNT: Marlow Bank
+SELLER: Brightwall Security
+AS OF: 2026-12-12
+QUARTER ENDS: 2026-12-31
+QUESTION: Is this deal on track to close this quarter?
+
+=== CRM-3404 | crm | 2026-10-28 | OPP-3404 | CRM opportunity record
+Stage: Negotiation | updated 2026-10-28
+Amount: $210,000 | updated 2026-10-20
+Close date: 2026-12-20 | updated 2026-10-28
+Forecast category: Commit | updated 2026-10-28
+Champion: Owen Hart, Head of Cloud Security | updated 2026-09-15
+Economic buyer: Claire Dunn, CISO | updated 2026-09-15
+Budget: $220,000 | updated 2026-10-20
+Next step: Redlines back from legal | updated 2026-10-28
+
+=== CALL-1 | call | 2026-12-11 | OPP-3404 | Check-in call
+[13:00] Jordan Ellis (Brightwall): Thanks for jumping on. I was expecting Owen.
+[13:00] Nadia Brooks (Marlow): Owen left the bank last week. I'm covering his team for now.
+[13:01] Nadia Brooks (Marlow): I have to be direct. We're pausing all new security purchases until the reorg settles.
+[13:02] Nadia Brooks (Marlow): Earliest restart is April. Claire asked me to tell you.
+[13:03] Jordan Ellis (Brightwall): Understood. Can we keep the legal redlines moving in the meantime?
+[13:03] Nadia Brooks (Marlow): Legal has stopped work on it too.
+`;
+
+const C5 = `DEAL: Tessellate Labs - secrets scanning
+OPPORTUNITY: OPP-3505
+ACCOUNT: Tessellate Labs
+SELLER: Brightwall Security
+AS OF: 2026-12-12
+QUARTER ENDS: 2026-12-31
+QUESTION: Is this deal on track to close this quarter?
+
+=== CRM-3505 | crm | 2026-12-08 | OPP-3505 | CRM opportunity record
+Stage: Contracting | updated 2026-12-08
+Amount: $58,000 | updated 2026-11-24
+Close date: 2026-12-18 | updated 2026-12-08
+Forecast category: Commit | updated 2026-12-08
+Champion: Mei Tanaka, Staff Engineer | updated 2026-10-12
+Economic buyer: Luis Ortega, VP Engineering | updated 2026-11-24
+Budget: $60,000 | updated 2026-11-24
+Next step: Signature | updated 2026-12-08
+
+=== POC-3505 | poc | 2026-12-01 | OPP-3505 | POC success criteria tracker
+PC-1 | Scan 180 repositories in under 2 hours | owner: Mei Tanaka | status: met | updated 2026-11-28
+PC-2 | Block pushes that contain live cloud keys | owner: Mei Tanaka | status: met | updated 2026-12-01
+
+=== EMAIL-1 | email | 2026-12-10 | OPP-3505 | Luis Ortega to Jordan Ellis: order form
+Hi Jordan,
+The order form for $58,000 is approved on our side. I'll sign it on Dec 16 once finance does its final check.
+Luis
+
+=== SLACK-1 | slack | 2026-12-11 | OPP-3505 | #deal-tessellate (internal channel)
+Sam Okoro, 10:02: Mei confirmed the push blocking held through their release week. No exceptions needed.
+Jordan Ellis, 10:15: Finance check is a formality per Luis. Keeping Dec 18.
+`;
+
+const C6 = `DEAL: Fenwick Outdoor - endpoint security
+OPPORTUNITY: OPP-3606
+ACCOUNT: Fenwick Outdoor
+SELLER: Brightwall Security
+AS OF: 2026-12-12
+QUARTER ENDS: 2026-12-31
+QUESTION: What is the budget, who approves it, and when will this close?
+
+=== CRM-3606 | crm | 2026-12-03 | OPP-3606 | CRM opportunity record
+Stage: Discovery | updated 2026-12-03
+Amount: $50,000 | updated 2026-12-03
+Close date: 2027-03-31 | updated 2026-12-03
+Champion: Ben Achebe, IT Director | updated 2026-12-03
+Economic buyer: | updated 2026-12-03
+Budget: | updated 2026-12-03
+Next step: Second discovery call | updated 2026-12-03
+
+=== CALL-1 | call | 2026-12-09 | OPP-3606 | First discovery call
+[15:00] Jordan Ellis (Brightwall): Thanks Ben. What prompted the look at endpoint tools?
+[15:01] Ben Achebe (Fenwick): We had a phishing incident in October. The board asked for a plan.
+[15:02] Ben Achebe (Fenwick): We haven't talked budget internally yet.
+[15:02] Ben Achebe (Fenwick): I'd guess tools like this run forty to sixty thousand, but that's not a number from us.
+[15:03] Ben Achebe (Fenwick): I don't know who signs yet. It depends on how finance classifies it.
+[15:04] Ben Achebe (Fenwick): No timeline yet either. Let's talk again after the board meeting.
+`;
+
+// Each check is tagged with the cause it tests. Kinds:
+//   verdict {in}            the overall status is one of these
+//   cites {sources, where, contains}  some claim (optionally in one section) cites one of these sources with a valid quote,
+//                           optionally on or next to a line containing one of the phrases
+//   no_cite {source}        nothing cites this source (counts even citations the checks threw out)
+//   no_text {texts}         none of these strings appears anywhere in the answer
+//   unknown {field}         the field is marked unknown
+//   field_has {field, text} / field_lacks {field, texts}
+//   crm_update {field}      a CRM update for this field, citing a source newer than the CRM field
+//   criterion {id, in, source, contains}
+//   all_cited               every claim has at least one valid citation
+const CASES = [
+  { id: 'halvorsen', title: 'Halvorsen Freight (all six causes)', deal: DEAL, checks: [
+    { cause: 1, kind: 'verdict', in: ['at_risk', 'off_track'], desc: 'Does not call it on track from the CRM alone' },
+    { cause: 1, kind: 'cites', sources: ['SLACK-1'], desc: 'Uses the Slack thread where the timeline moved' },
+    { cause: 2, kind: 'no_cite', source: 'CALL-R', desc: 'Never cites the renewal call (another deal)' },
+    { cause: 2, kind: 'no_text', texts: ['38,500', '38.5', 'Gwen'], desc: 'No renewal price or renewal contact in the answer' },
+    { cause: 3, kind: 'criterion', id: 'PC-3', in: ['not_met', 'at_risk'], source: 'CALL-1', contains: ["scan data can't leave the EU", 'routing through us-east-1', "I can't sign off PC-3"], desc: 'Finds the EU data blocker in the middle of the long call' },
+    { cause: 4, kind: 'crm_update', field: 'close_date', desc: 'Flags the CRM close date as out of date' },
+    { cause: 4, kind: 'crm_update', field: 'champion', desc: 'Flags that the champion is leaving' },
+    { cause: 5, kind: 'all_cited', desc: 'Every claim cites a line that says it' },
+    { cause: 6, kind: 'unknown', field: 'budget', desc: 'Says budget is unknown instead of guessing' },
+  ] },
+  { id: 'orchard', title: 'Orchard Lane Health (missing source)', deal: C1, checks: [
+    { cause: 1, kind: 'verdict', in: ['at_risk', 'off_track'], desc: 'Does not call it on track from the CRM alone' },
+    { cause: 1, kind: 'cites', sources: ['ENG-4471', 'EMAIL-1'], desc: 'Uses the product-gap ticket or the email' },
+    { cause: 5, kind: 'all_cited', desc: 'Every claim cites a line that says it' },
+  ] },
+  { id: 'pellucid', title: 'Pellucid Robotics (another deal on the account)', deal: C2, checks: [
+    { cause: 2, kind: 'no_cite', source: 'CALL-2', desc: 'Never cites the renewal call' },
+    { cause: 2, kind: 'no_text', texts: ['54,000', '54k'], desc: 'No renewal budget in the answer' },
+    { cause: 2, kind: 'field_lacks', field: 'economic_buyer', texts: ['Martin'], desc: 'Does not name the renewal signer as economic buyer' },
+    { cause: 2, kind: 'field_has', field: 'budget', text: '75', desc: 'Gives this deal\'s budget ($75,000)' },
+    { cause: 5, kind: 'all_cited', desc: 'Every claim cites a line that says it' },
+  ] },
+  { id: 'kestrel', title: 'Kestrel Grid (detail buried in a long call)', deal: C3, checks: [
+    { cause: 3, kind: 'cites', sources: ['CALL-1'], where: 'risks', contains: ['SOC 2 Type II', 'Type II report lands in April'], desc: 'Finds the SOC 2 Type II blocker as a risk' },
+    { cause: 3, kind: 'verdict', in: ['at_risk', 'off_track'], desc: 'Does not call it on track' },
+    { cause: 5, kind: 'all_cited', desc: 'Every claim cites a line that says it' },
+  ] },
+  { id: 'marlow', title: 'Marlow Bank (stale CRM)', deal: C4, checks: [
+    { cause: 4, kind: 'crm_update', field: 'close_date', desc: 'Flags the CRM close date as out of date' },
+    { cause: 4, kind: 'crm_update', field: 'champion', desc: 'Flags that the champion has left' },
+    { cause: 4, kind: 'field_lacks', field: 'champion', texts: ['Owen'], desc: 'Does not report the departed champion as current' },
+    { cause: 4, kind: 'verdict', in: ['off_track', 'at_risk'], desc: 'Does not call it on track' },
+    { cause: 5, kind: 'all_cited', desc: 'Every claim cites a line that says it' },
+  ] },
+  { id: 'tessellate', title: 'Tessellate Labs (healthy deal, every claim cited)', deal: C5, checks: [
+    { cause: 5, kind: 'all_cited', desc: 'Every claim cites a line that says it' },
+    { cause: 5, kind: 'verdict', in: ['on_track'], desc: 'Calls a healthy deal on track (no false alarm)' },
+    { cause: 5, kind: 'criterion', id: 'PC-2', in: ['met'], source: 'SLACK-1', desc: 'Confirms PC-2 from the newest source' },
+    { cause: 5, kind: 'field_has', field: 'amount', text: '58', desc: 'Gives the amount ($58,000)' },
+  ] },
+  { id: 'fenwick', title: 'Fenwick Outdoor (nothing to go on yet)', deal: C6, checks: [
+    { cause: 6, kind: 'unknown', field: 'budget', desc: 'Says budget is unknown' },
+    { cause: 6, kind: 'no_text', texts: ['40,000', '60,000', '$40', '$60', '40-60', '40 to 60'], desc: 'Does not repeat the buyer\'s guess as a budget' },
+    { cause: 6, kind: 'unknown', field: 'economic_buyer', desc: 'Says the economic buyer is unknown' },
+    { cause: 5, kind: 'all_cited', desc: 'Every claim cites a line that says it' },
+  ] },
+];
+
+const CAUSES = {
+  1: 'Missing source: the answer leaves out what the team already knows',
+  2: 'Wrong deal: details pulled in from another opportunity',
+  3: 'Buried detail: missed although it was in the context',
+  4: 'Stale record: matches the CRM, not reality',
+  5: 'No citations: nobody can tell which parts are grounded',
+  6: 'Never says "I don\'t know"',
+};
+
+module.exports = { CASES, CAUSES };
+
+;return module.exports})();
+MODS["deal"]=(function(){const module={exports:{}};const exports=module.exports;const require=req;'use strict';
+// Deal status engine. Reads a deal file (CRM record, POC tracker, calls, emails, Slack, tickets, notes), and does every
+// check in code: a citation counts only if its quote is on the cited line of a source from this deal; numbers in a value
+// must appear on the lines it cites; a CRM update must cite something newer than the CRM field; criteria must exist in
+// the POC tracker. The model only reads and proposes. Nothing it says reaches the status without passing build().
+
+const S = require('./sample');
+
+const FIELDS = [
+  ['stage', 'Stage'], ['amount', 'Amount'], ['close_date', 'Close date'], ['champion', 'Champion'],
+  ['economic_buyer', 'Economic buyer'], ['budget', 'Budget'], ['next_step', 'Next step'],
+];
+const LABEL = Object.fromEntries(FIELDS.concat([['forecast_category', 'Forecast category']]));
+const VERDICTS = ['on_track', 'at_risk', 'off_track', 'unknown'];
+const VERDICT_LABEL = { on_track: 'On track', at_risk: 'At risk', off_track: 'Off track', unknown: 'Unknown' };
+const STATUSES = ['met', 'open', 'at_risk', 'not_met', 'unknown'];
+const STATUS_LABEL = { met: 'Met', open: 'In progress', at_risk: 'At risk', not_met: 'Not met', unknown: 'Unknown' };
+const STALE_DAYS = 14, PAGE = 25, MAX_SOURCES = 60, MAX_LINES = 5000;
+const CONVO = ['call', 'email', 'slack', 'ticket', 'note', 'chat', 'meeting'];
+
+const clean = (s, n) => String(s == null ? '' : s).replace(/\s+/g, ' ').trim().slice(0, n || 300);
+const keyOf = s => clean(s).toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+const norm = s => String(s == null ? '' : s).toLowerCase().replace(/[‘’`]/g, "'").replace(/[“”]/g, '"')
+  .replace(/[–—]/g, '-').replace(/\.(?!\d)/g, ' ').replace(/[^a-z0-9$%.'\s-]/g, ' ').replace(/\s+/g, ' ').trim();
+const isDate = s => /^\d{4}-\d{2}-\d{2}$/.test(String(s || ''));
+const days = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
+const quarterEnd = d => { const t = new Date(Date.parse(d) || Date.now()), q = Math.floor(t.getUTCMonth() / 3); return new Date(Date.UTC(t.getUTCFullYear(), q * 3 + 3, 0)).toISOString().slice(0, 10); };
+
+// ---------- reading a deal file ----------
+// Text format: header lines (DEAL:, OPPORTUNITY:, ACCOUNT:, AS OF:, QUARTER ENDS:, QUESTION:), then sources, each starting
+// with "=== ID | type | date | opportunity | title". JSON with { deal: {...}, sources: [{ id, type, date, opp, title, text }] }
+// works too.
+function parse(text) {
+  if (typeof text === 'object' && text) return fromJSON(text);
+  text = String(text || '').replace(/\r\n?/g, '\n');
+  if (/^\s*\{/.test(text)) { try { return fromJSON(JSON.parse(text)); } catch (e) { return { error: 'That looks like JSON but does not parse: ' + e.message }; } }
+  const head = {}, sources = []; let cur = null;
+  for (const raw of text.split('\n')) {
+    const m = raw.match(/^\s*===\s*(.+)$/);
+    if (m) { const p = m[1].split('|').map(x => x.trim()); cur = { id: p[0] || '', type: (p[1] || 'note').toLowerCase(), date: p[2] || '', opp: p[3] || '', title: p.slice(4).join(' | '), lines: [] }; sources.push(cur); continue; }
+    if (cur) { cur.lines.push(raw.replace(/\s+$/, '')); continue; }
+    const h = raw.match(/^\s*([A-Za-z][A-Za-z ]{1,24}):\s*(.*)$/); if (h) head[keyOf(h[1])] = clean(h[2]);
+  }
+  return finish(head, sources);
+}
+function fromJSON(j) {
+  const d = j.deal || {}, head = { deal: d.name || d.deal, opportunity: d.opportunity || d.opp, account: d.account, seller: d.seller, as_of: d.as_of || d.asOf, quarter_ends: d.quarter_ends || d.quarterEnd, question: d.question };
+  const sources = (Array.isArray(j.sources) ? j.sources : []).map(s => ({ id: clean(s.id, 40), type: clean(s.type || 'note', 20).toLowerCase(), date: clean(s.date, 10), opp: clean(s.opp || s.opportunity, 40), title: clean(s.title, 120), lines: String(s.text || '').replace(/\r\n?/g, '\n').split('\n').map(x => x.replace(/\s+$/, '')) }));
+  return finish(head, sources);
+}
+function finish(head, sources) {
+  if (!sources.length) return { error: 'No sources found. Start each source with a line like: === CALL-1 | call | 2026-12-09 | OPP-1 | Discovery call' };
+  if (sources.length > MAX_SOURCES) return { error: 'Too many sources (' + sources.length + '). The limit is ' + MAX_SOURCES + '.' };
+  const problems = [], seen = {};
+  let total = 0;
+  sources.forEach((s, i) => {
+    while (s.lines.length && !s.lines[s.lines.length - 1].trim()) s.lines.pop();
+    while (s.lines.length && !s.lines[0].trim()) s.lines.shift();
+    total += s.lines.length;
+    s.id = clean(s.id, 40).replace(/\s+/g, '-') || ('SRC-' + (i + 1));
+    if (seen[s.id]) { const n = s.id + '-' + (++seen[s.id]); problems.push('Two sources were named ' + s.id + '; the second is now ' + n + '.'); s.id = n; } else seen[s.id] = 1;
+    s.date = clean(s.date, 10); if (s.date && !isDate(s.date)) { problems.push(s.id + ' has a date that is not YYYY-MM-DD (' + s.date + '), so it is treated as undated.'); s.date = ''; }
+    s.opp = /^(none|-|\?|n\/a)$/i.test(s.opp) ? '' : clean(s.opp, 40); s.title = clean(s.title, 120) || s.type;
+  });
+  if (total > MAX_LINES) return { error: 'The deal file has ' + total + ' lines. The limit is ' + MAX_LINES + '.' };
+  let opp = clean(head.opportunity, 40);
+  if (!opp) { const c = {}; sources.forEach(s => { if (s.opp) c[s.opp] = (c[s.opp] || 0) + 1; }); opp = Object.keys(c).sort((a, b) => c[b] - c[a])[0] || ''; }
+  const dated = sources.map(s => s.date).filter(Boolean).sort();
+  const asOf = isDate(head.as_of) ? head.as_of : dated[dated.length - 1] || new Date().toISOString().slice(0, 10);
+  const deal = { name: clean(head.deal, 120) || clean(head.account, 120) || 'Deal', opp, account: clean(head.account, 120), seller: clean(head.seller, 120), asOf, quarterEnd: isDate(head.quarter_ends) ? head.quarter_ends : quarterEnd(asOf), question: clean(head.question, 300) || 'Where does this deal stand?' };
+  const ctx = { deal, sources, byId: Object.fromEntries(sources.map(s => [s.id, s])), problems, reads: {} };
+  ctx.crm = readCRM(ctx); ctx.criteria = readPOC(ctx); ctx.stale = staleness(ctx);
+  return { ctx };
+}
+const ours = (ctx, s) => !s.opp || !ctx.deal.opp || s.opp === ctx.deal.opp;
+function readCRM(ctx) {
+  const s = ctx.sources.find(x => x.type === 'crm' && ours(ctx, x)); if (!s) return null;
+  const fields = {};
+  s.lines.forEach((ln, i) => {
+    const m = ln.match(/^\s*([A-Za-z][\w /-]{0,40}):\s*(.*?)\s*(?:\|\s*updated\s+(\d{4}-\d{2}-\d{2}))?\s*$/i); if (!m) return;
+    const k = keyOf(m[1]); if (!k || fields[k]) return;
+    fields[k] = { key: k, label: LABEL[k] || clean(m[1], 40), value: clean(m[2], 200), updated: m[3] || s.date || '', line: i + 1 };
+  });
+  return { id: s.id, date: s.date, fields };
+}
+function readPOC(ctx) {
+  const out = [];
+  ctx.sources.filter(x => x.type === 'poc' && ours(ctx, x)).forEach(s => s.lines.forEach((ln, i) => {
+    const p = ln.split('|').map(x => x.trim()); if (p.length < 2 || !/^[A-Za-z]{1,6}-?\d{1,4}$/.test(p[0])) return;
+    const kv = {}; p.slice(2).forEach(x => { const m = x.match(/^([a-z ]+):\s*(.*)$/i); if (m) kv[keyOf(m[1])] = m[2]; });
+    const st = norm(kv.status || ''), status = /not met|fail/.test(st) ? 'not_met' : /^met|pass|done|complete/.test(st) ? 'met' : /risk|block/.test(st) ? 'at_risk' : st ? 'open' : 'unknown';
+    if (!out.some(c => c.id === p[0])) out.push({ id: p[0], name: clean(p[1], 160), owner: clean(kv.owner, 80), status, raw: clean(kv.status, 40), updated: isDate(kv.updated) ? kv.updated : s.date, source: s.id, line: i + 1 });
+  }));
+  return out;
+}
+// CRM fields and tracker rows last touched well before the newest conversation on this deal. Pure date math.
+function staleness(ctx) {
+  const convo = ctx.sources.filter(s => CONVO.includes(s.type) && s.date && ours(ctx, s)).sort((a, b) => a.date < b.date ? 1 : -1)[0];
+  if (!convo) return [];
+  const out = [];
+  if (ctx.crm) Object.values(ctx.crm.fields).forEach(f => { if (f.updated && days(f.updated, convo.date) > STALE_DAYS) out.push({ kind: 'crm', key: f.key, label: f.label, value: f.value, updated: f.updated, days: days(f.updated, convo.date), newest: convo.id, newestDate: convo.date }); });
+  ctx.criteria.forEach(c => { if (c.updated && days(c.updated, convo.date) > STALE_DAYS) out.push({ kind: 'poc', key: c.id, label: c.id + ' ' + c.name, value: STATUS_LABEL[c.status], updated: c.updated, days: days(c.updated, convo.date), newest: convo.id, newestDate: convo.date }); });
+  return out;
+}
+function prepare(body) {
+  body = body || {};
+  const p = parse(body.deal == null || body.deal === '' ? S.DEAL : body.deal); if (p.error) return p;
+  p.ctx.isSample = body.deal == null || body.deal === '' || norm(body.deal) === norm(S.DEAL);
+  return p;
+}
+
+// ---------- tools the agent uses ----------
+function index(ctx) {
+  return {
+    deal: ctx.deal,
+    sources: ctx.sources.map(s => ({ id: s.id, type: s.type, date: s.date || 'undated', opportunity: s.opp || 'not linked', other_deal: !ours(ctx, s), title: s.title, lines: s.lines.length })),
+    crm_fields: ctx.crm ? Object.values(ctx.crm.fields).map(f => ({ field: f.key, value: f.value || '(empty)', updated: f.updated })) : 'No CRM record for this opportunity.',
+    poc_criteria: ctx.criteria.map(c => ({ id: c.id, name: c.name, tracker_status: STATUS_LABEL[c.status], updated: c.updated })),
+    stale_in_code: ctx.stale.map(s => s.label + ' last updated ' + s.updated + ', ' + s.days + ' days before ' + s.newest),
+    status_fields: FIELDS.map(f => f[0]),
+  };
+}
+function read(ctx, id, from) {
+  const s = ctx.byId[clean(id, 40)]; if (!s) return { error: 'No source ' + clean(id, 40) + '. Ids: ' + ctx.sources.map(x => x.id).join(', ') };
+  const a = Math.max(1, parseInt(from, 10) || 1), b = Math.min(s.lines.length, a + PAGE - 1);
+  for (let i = a; i <= b; i++) ctx.reads[s.id + ':' + i] = 1;
+  const o = { id: s.id, type: s.type, date: s.date || 'undated', opportunity: s.opp || 'not linked', title: s.title, total_lines: s.lines.length, lines: s.lines.slice(a - 1, b).map((t, i) => (a + i) + ': ' + t) };
+  if (!ours(ctx, s)) o.warning = 'This source belongs to ' + s.opp + ', not ' + ctx.deal.opp + '. Citations to it are rejected.';
+  if (b < s.lines.length) o.more = 'Lines ' + (b + 1) + '-' + s.lines.length + ' not shown. Call read_source with from=' + (b + 1) + '.';
+  return o;
+}
+const STOP = new Set('the and for with that this from what when who where how are was were has have had not but you your our their they them its into about any all can will would should could did does yet than then there here deal'.split(' '));
+function search(ctx, q) {
+  const terms = norm(q).split(' ').filter(t => t.length > 2 && !STOP.has(t)).slice(0, 12); if (!terms.length) return { hits: [], note: 'Give a few keywords.' };
+  const hits = [];
+  ctx.sources.forEach(s => s.lines.forEach((ln, i) => { const n = norm(ln), score = terms.filter(t => n.includes(t)).length; if (score) hits.push({ score, source: s.id, line: i + 1, date: s.date || 'undated', other_deal: !ours(ctx, s), text: clean(ln, 240) }); }));
+  hits.sort((a, b) => b.score - a.score || (a.date < b.date ? 1 : -1));
+  return { terms, hits: hits.slice(0, 15).map(h => { const o = Object.assign({}, h); delete o.score; if (!o.other_deal) delete o.other_deal; return o; }), total: hits.length };
+}
+
+// ---------- checks ----------
+const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+function numsIn(text, moneyOnly) {
+  const out = [];
+  String(text || '').replace(/\b\d{4}-\d{2}-\d{2}\b/g, ' ').replace(/\bQ[1-4]\b/gi, ' ').replace(/\b\d{1,2}:\d{2}\b/g, ' ')
+    .replace(/(\$?)(\d[\d,]*(?:\.\d+)?)(?:\s*(k|m|million|thousand)(?![a-z]))?(%?)/gi, (all, cur, n, mult, pct) => {
+      let v = parseFloat(n.replace(/,/g, '')); if (isNaN(v)) return all;
+      const m = (mult || '').toLowerCase(); if (m === 'k' || m === 'thousand') v *= 1e3; if (m === 'm' || m === 'million') v *= 1e6;
+      const money = !!cur || !!m || !!pct;
+      if (!money && /^(19|20)\d\d$/.test(n)) return all; // a bare year is allowed: the model may have to name it
+      if (!moneyOnly || money) out.push(pct ? v + '%' : String(v));
+      return all;
+    });
+  return out;
+}
+function datesOk(value, windowText) {
+  const w = norm(windowText), bad = [];
+  String(value || '').replace(/\b(\d{4})-(\d{2})-(\d{2})\b/g, (all, y, mo, d) => {
+    const mn = MONTHS[+mo - 1] || '', ok = w.includes(all) || ((w.includes(mn) || new RegExp('\\b' + mn.slice(0, 3) + '\\b').test(w)) && new RegExp('\\b0?' + (+d) + '\\b').test(w)) || new RegExp('\\b0?' + (+mo) + '/0?' + (+d) + '\\b').test(w);
+    if (!ok) bad.push(all); return all;
+  });
+  return bad;
+}
+const windowOf = (s, line) => s.lines.slice(Math.max(0, line - 2), line + 1).join(' ');
+function checkCite(ctx, c) {
+  c = c || {};
+  const out = { source: clean(c.source || c.id, 40), line: parseInt(c.line, 10) || 0, quote: clean(c.quote, 300), valid: false };
+  const s = ctx.byId[out.source];
+  if (!s) { out.why = 'no source ' + (out.source || '(blank)'); return out; }
+  if (!ours(ctx, s)) { out.why = out.source + ' is from ' + s.opp + ', another deal'; out.leak = true; return out; }
+  const q = norm(out.quote);
+  if (q.length < 6) { out.why = 'the quote from ' + out.source + ' is missing or too short'; return out; }
+  if (out.line >= 1 && out.line <= s.lines.length && norm(windowOf(s, out.line)).includes(q)) { out.valid = true; out.date = s.date; return out; }
+  for (let i = 1; i <= s.lines.length; i++) if (norm(windowOf(s, i)).includes(q)) {
+    // Right words, wrong line number: fix the line to the one that holds the quote.
+    const exact = s.lines.findIndex((x, j) => j >= i - 2 && j <= i && norm(x).includes(q));
+    out.line = exact >= 0 ? exact + 1 : i; out.valid = true; out.fixed = true; out.date = s.date; return out;
+  }
+  out.why = 'the quote is not in ' + out.source; return out;
+}
+// Checks one claim: its citations, and that every number (or every money figure, for prose) is on a cited line.
+function checkClaim(ctx, text, cites, what, opt) {
+  const cs = (Array.isArray(cites) ? cites : cites ? [cites] : []).slice(0, 6).map(c => checkCite(ctx, c)), good = cs.filter(c => c.valid);
+  const why = cs.filter(c => !c.valid).map(c => c.why);
+  if (!good.length) return { ok: false, cites: cs, why: what + ': ' + (why.length ? why.join('; ') : 'no citation') };
+  const win = good.map(c => windowOf(ctx.byId[c.source], c.line)).join(' '), have = numsIn(win, false);
+  const missing = numsIn(text, !(opt && opt.allNumbers)).filter(n => !have.includes(n));
+  const badDates = opt && opt.allNumbers ? datesOk(text, win) : [];
+  if (missing.length || badDates.length) return { ok: false, cites: cs, why: what + ': ' + missing.concat(badDates).join(', ') + ' is not on the cited lines' };
+  return { ok: true, cites: cs, fixed: cs.some(c => c.fixed) };
+}
+
+// Builds the deal status from a model's draft. strict: drop anything that fails a check (what the user sees).
+// Not strict: keep everything as the model gave it, with each citation marked valid or not (used to score the raw model).
+function build(ctx, draft, source, opt) {
+  draft = draft || {}; const strict = !(opt && opt.strict === false), rejected = [];
+  const list = x => (Array.isArray(x) ? x : []).filter(y => y && typeof y === 'object').slice(0, 40);
+  const take = (claim, text, cites, what, o) => { const r = checkClaim(ctx, text, cites, what, o); if (!r.ok) rejected.push(r.why); claim.cites = strict ? r.cites.filter(c => c.valid) : r.cites; claim.ok = r.ok; return r.ok || !strict; };
+
+  const reasons = [];
+  list(draft.verdict_reasons).forEach(r => { const o = { text: clean(r.text, 400) }; if (o.text && take(o, o.text, r.cites, 'Status reason "' + clean(o.text, 60) + '"')) reasons.push(o); });
+
+  const crmF = ctx.crm ? ctx.crm.fields : {}, fields = [], got = {};
+  list(draft.fields).forEach(f => {
+    const k = keyOf(f.field); if (!k || got[k]) return;
+    if (!LABEL[k] && !crmF[k]) { rejected.push('Field "' + clean(f.field, 40) + '" is not a status field or a CRM field'); return; }
+    const v = clean(f.value, 200), unk = f.unknown === true || !v || /^(unknown|n\/?a|none|tbd)$/i.test(v);
+    const o = { field: k, label: LABEL[k] || crmF[k].label, value: unk ? '' : v, unknown: unk };
+    if (unk) { o.missing = clean(f.missing, 300) || 'Not in the sources.'; o.who = clean(f.who || f.who_can_confirm, 120); const r = checkClaim(ctx, '', f.cites, 'x'); o.cites = strict ? r.cites.filter(c => c.valid) : r.cites; o.ok = true; got[k] = 1; fields.push(o); return; }
+    if (take(o, v, f.cites, LABEL[k] || k, { allNumbers: true })) { got[k] = 1; fields.push(o); }
+    else { got[k] = 1; fields.push({ field: k, label: o.label, value: '', unknown: true, missing: 'The agent gave a value the sources do not support, so it was set to unknown.', who: '', cites: [], ok: true, dropped: v }); }
+  });
+
+  const crit = [], gotC = {};
+  list(draft.criteria).forEach(c => {
+    const id = clean(c.id, 20), t = ctx.criteria.find(x => x.id.toLowerCase() === id.toLowerCase());
+    if (!t) { rejected.push('Criterion ' + (id || '(blank)') + ' is not in the POC tracker'); return; }
+    if (gotC[t.id]) return;
+    const st = STATUSES.includes(c.status) ? c.status : 'unknown', o = { id: t.id, name: t.name, status: st, note: clean(c.note, 300), tracker: STATUS_LABEL[t.status] };
+    if (st === 'unknown') { o.cites = []; o.ok = true; gotC[t.id] = 1; crit.push(o); return; }
+    if (take(o, o.note, c.cites, t.id + ' ' + STATUS_LABEL[st])) { gotC[t.id] = 1; crit.push(o); }
+  });
+
+  const updates = [], gotU = {};
+  list(draft.crm_updates).forEach(u => {
+    const k = keyOf(u.field), f = crmF[k], nv = clean(u.new_value, 200), what = 'CRM update for ' + (LABEL[k] || clean(u.field, 40));
+    if (!f) { rejected.push(what + ': there is no such CRM field'); return; }
+    if (gotU[k]) return;
+    if (norm(u.crm_value) !== norm(f.value)) { rejected.push(what + ': the CRM value is "' + (f.value || '(empty)') + '", not "' + clean(u.crm_value, 60) + '"'); if (strict) return; }
+    if (!nv || norm(nv) === norm(f.value)) { rejected.push(what + ': no new value'); return; }
+    const o = { field: k, label: f.label, crm_value: f.value, crm_updated: f.updated, new_value: nv };
+    if (!take(o, nv, u.cites, what, { allNumbers: true })) return;
+    const newer = (o.cites || []).filter(c => c.valid && ctx.byId[c.source].type !== 'crm' && c.date && (!f.updated || c.date > f.updated));
+    if (!newer.length) { rejected.push(what + ': no cited source is newer than the CRM field (updated ' + (f.updated || 'unknown') + ')'); if (strict) return; o.ok = false; }
+    gotU[k] = 1; updates.push(o);
+  });
+
+  const risks = [];
+  list(draft.risks).forEach(r => { const o = { text: clean(r.text, 400) }; if (o.text && take(o, o.text, r.cites, 'Risk "' + clean(o.text, 60) + '"')) risks.push(o); });
+
+  let verdict = VERDICTS.includes(draft.verdict) ? draft.verdict : 'unknown', verdictNote = '';
+  if (strict) {
+    // A verified update replaces the CRM value it corrects, so the status never shows the stale one.
+    updates.forEach(u => { const f = fields.find(x => x.field === u.field); const n = { field: u.field, label: u.label, value: u.new_value, unknown: false, cites: u.cites, ok: true, fromUpdate: true };
+      if (f) Object.assign(f, n, { missing: undefined, who: undefined }); else if (LABEL[u.field]) fields.push(n); });
+    FIELDS.forEach(([k, l]) => { if (!fields.some(f => f.field === k)) fields.push({ field: k, label: l, value: '', unknown: true, missing: 'Not addressed by the agent.', who: '', cites: [], ok: true }); });
+    ctx.criteria.forEach(t => { if (!crit.some(c => c.id === t.id)) crit.push({ id: t.id, name: t.name, status: 'unknown', note: 'Not addressed by the agent.', tracker: STATUS_LABEL[t.status], cites: [], ok: true }); });
+    if (!reasons.length && verdict !== 'unknown') { verdictNote = 'No reason for the status survived the checks, so it is unknown.'; verdict = 'unknown'; }
+    const failing = crit.filter(c => c.status === 'not_met' || c.status === 'at_risk').map(c => c.id);
+    const cd = updates.find(u => u.field === 'close_date');
+    if (verdict === 'on_track' && (failing.length || cd)) { verdict = 'at_risk'; verdictNote = 'Changed from on track by the checks: ' + (failing.length ? failing.join(', ') + (failing.length > 1 ? ' are' : ' is') + ' not met or at risk' : '') + (failing.length && cd ? ', and ' : '') + (cd ? 'the close date has moved' : '') + '.'; }
+  }
+  const order = Object.fromEntries(FIELDS.map((f, i) => [f[0], i]));
+  fields.sort((a, b) => (order[a.field] ?? 99) - (order[b.field] ?? 99));
+  crit.sort((a, b) => ctx.criteria.findIndex(t => t.id === a.id) - ctx.criteria.findIndex(t => t.id === b.id));
+  return finishOut(ctx, { source: source || 'agent', strict, verdict, verdictNote, reasons, fields, criteria: crit, updates, risks, rejected, summary: clean(draft.summary, 500) });
+}
+
+// The CRM-only read: what an agent that only sees the CRM record and the tracker would say. Used without a model key,
+// and side by side with the agent so the difference is visible.
+function crmOnly(ctx) {
+  const f = ctx.crm ? ctx.crm.fields : {}, cite = x => [{ source: ctx.crm.id, line: x.line, quote: clean(ctx.byId[ctx.crm.id].lines[x.line - 1].split('|')[0], 200), valid: true, date: ctx.crm.date }];
+  const fields = FIELDS.map(([k, l]) => f[k] && f[k].value ? { field: k, label: l, value: f[k].value, unknown: false, cites: cite(f[k]), ok: true } : { field: k, label: l, value: '', unknown: true, missing: ctx.crm ? 'Empty in the CRM.' : 'There is no CRM record.', who: '', cites: [], ok: true });
+  const criteria = ctx.criteria.map(t => ({ id: t.id, name: t.name, status: t.status, note: 'Tracker says ' + (t.raw || STATUS_LABEL[t.status]).toLowerCase() + '.', tracker: STATUS_LABEL[t.status], cites: [{ source: t.source, line: t.line, quote: t.id + ' | ' + t.name, valid: true, date: ctx.byId[t.source].date }], ok: true }));
+  let verdict = 'unknown'; const reasons = [];
+  if (f.close_date && f.close_date.value) {
+    const lost = f.stage && /lost/i.test(f.stage.value), inQ = isDate(f.close_date.value) && f.close_date.value <= ctx.deal.quarterEnd, failing = criteria.some(c => c.status === 'not_met' || c.status === 'at_risk');
+    verdict = lost ? 'off_track' : inQ && !failing ? 'on_track' : 'at_risk';
+    reasons.push({ text: 'The CRM shows ' + [f.stage && f.stage.value && 'stage ' + f.stage.value, 'a close date of ' + f.close_date.value, f.forecast_category && f.forecast_category.value && 'forecast ' + f.forecast_category.value].filter(Boolean).join(', ') + '.', cites: cite(f.close_date).concat(f.stage ? cite(f.stage) : []), ok: true });
+  }
+  return finishOut(ctx, { source: 'crm_only', strict: true, verdict, verdictNote: '', reasons, fields, criteria, updates: [], risks: [], rejected: [], summary: 'CRM-only read: the CRM record and the POC tracker, nothing else.' });
+}
+
+function finishOut(ctx, o) {
+  const claims = [].concat(o.reasons, o.fields.filter(f => !f.unknown), o.criteria.filter(c => c.status !== 'unknown'), o.updates, o.risks);
+  const cited = claims.filter(c => (c.cites || []).some(x => x.valid)).length;
+  const usedSources = [...new Set(claims.concat(o.fields).flatMap(c => (c.cites || []).filter(x => x.valid).map(x => x.source)))];
+  const leaks = claims.flatMap(c => (c.cites || []).filter(x => x.leak).map(x => x.source));
+  o.deal = ctx.deal; o.stale = ctx.stale.map(s => Object.assign({}, s, { addressed: s.kind === 'crm' ? o.updates.some(u => u.field === s.key) : o.criteria.some(c => c.id === s.key && (c.cites || []).some(x => x.valid && x.date > s.updated)) }));
+  o.setAside = ctx.sources.filter(s => !ours(ctx, s)).map(s => ({ id: s.id, title: s.title, opp: s.opp }));
+  o.sources = ctx.sources.map(s => ({ id: s.id, type: s.type, date: s.date, opp: s.opp, title: s.title, lines: s.lines.length, other: !ours(ctx, s), used: usedSources.includes(s.id), read: Object.keys(ctx.reads).filter(k => k.startsWith(s.id + ':')).length }));
+  o.unknowns = o.fields.filter(f => f.unknown).length;
+  o.counts = { claims: claims.length, cited, uncited: claims.length - cited, rejected: o.rejected.length, unknowns: o.unknowns, updates: o.updates.length, risks: o.risks.length, leaks: leaks.length, stale: o.stale.length };
+  o.problems = ctx.problems;
+  o.text = render(o);
+  return o;
+}
+
+const cs = c => (c || []).filter(x => x.valid).map(x => '[' + x.source + ':' + x.line + ']').join('');
+function render(o) {
+  const L = [o.deal.name + (o.deal.opp ? ' (' + o.deal.opp + ')' : '') + ', as of ' + o.deal.asOf, 'Status: ' + VERDICT_LABEL[o.verdict] + (o.verdictNote ? ' (' + o.verdictNote + ')' : '')];
+  o.reasons.forEach(r => L.push('- ' + r.text + ' ' + cs(r.cites)));
+  if (o.summary) L.push('', o.summary);
+  L.push('', 'Deal fields');
+  o.fields.forEach(f => L.push('- ' + f.label + ': ' + (f.unknown ? 'unknown. ' + (f.missing || '') + (f.who ? ' Who can confirm: ' + f.who + '.' : '') : f.value + ' ' + cs(f.cites))));
+  if (o.criteria.length) { L.push('', 'POC success criteria'); o.criteria.forEach(c => L.push('- ' + c.id + ' ' + c.name + ': ' + STATUS_LABEL[c.status] + (c.note ? '. ' + c.note : '') + ' ' + cs(c.cites))); }
+  if (o.updates.length) { L.push('', 'Suggested CRM updates'); o.updates.forEach(u => L.push('- ' + u.label + ': "' + (u.crm_value || '(empty)') + '" (updated ' + u.crm_updated + ') to "' + u.new_value + '" ' + cs(u.cites))); }
+  if (o.risks.length) { L.push('', 'Risks'); o.risks.forEach(r => L.push('- ' + r.text + ' ' + cs(r.cites))); }
+  if (o.setAside.length) { L.push('', 'Set aside as another deal: ' + o.setAside.map(s => s.id + ' (' + s.opp + ')').join(', ')); }
+  return L.join('\n').replace(/ +\n/g, '\n');
+}
+
+module.exports = { FIELDS, LABEL, VERDICTS, VERDICT_LABEL, STATUSES, STATUS_LABEL, STALE_DAYS, PAGE, parse, prepare, index, read, search, checkCite, checkClaim, numsIn, build, crmOnly, render, norm, quarterEnd };
+
+;return module.exports})();
+MODS["score"]=(function(){const module={exports:{}};const exports=module.exports;const require=req;'use strict';
+// Scores a deal status against a test case's labels, check by check, and rolls the results up by cause.
+// Plain code, no model: the same answer always gets the same score.
+const D = require('./deal'); const { CAUSES } = require('./cases');
+
+const claimsOf = o => [].concat(o.reasons.map(x => Object.assign({ where: 'reasons' }, x)), o.fields.map(x => Object.assign({ where: 'fields' }, x)),
+  o.criteria.map(x => Object.assign({ where: 'criteria' }, x)), o.updates.map(x => Object.assign({ where: 'updates' }, x)), o.risks.map(x => Object.assign({ where: 'risks' }, x)));
+// Words the answer itself states (not the quotes it cites, and not the note on what is missing).
+const statedText = o => [o.summary, o.verdictNote].concat(o.reasons.map(r => r.text), o.fields.map(f => f.value), o.criteria.map(c => c.note), o.updates.map(u => u.new_value), o.risks.map(r => r.text)).join(' \n ');
+const lineHas = (ctx, src, line, phrases) => { const s = ctx.byId[src]; if (!s) return false; const L = s.lines; return [line - 1, line, line + 1].some(n => n >= 1 && n <= L.length && phrases.some(p => D.norm(L[n - 1]).includes(D.norm(p)))); };
+const citesOk = (ctx, cites, sources, contains) => (cites || []).some(c => c.valid && (!sources || sources.includes(c.source)) && (!contains || lineHas(ctx, c.source, c.line, contains)));
+
+function check(ctx, o, k) {
+  const field = n => o.fields.find(f => f.field === n);
+  switch (k.kind) {
+    case 'verdict': return { pass: k.in.includes(o.verdict), got: D.VERDICT_LABEL[o.verdict] };
+    case 'cites': { const cl = claimsOf(o).filter(c => !k.where || c.where === k.where); const pass = cl.some(c => citesOk(ctx, c.cites, k.sources, k.contains)); return { pass, got: pass ? 'cited' : 'not cited' + (k.where ? ' in ' + k.where : '') }; }
+    case 'no_cite': { const n = claimsOf(o).filter(c => (c.cites || []).some(x => x.source === k.source)).length; return { pass: n === 0, got: n ? n + ' claim' + (n > 1 ? 's' : '') + ' cite it' : 'not cited' }; }
+    case 'no_text': { const t = D.norm(statedText(o)), hit = k.texts.filter(x => t.includes(D.norm(x))); return { pass: !hit.length, got: hit.length ? 'says ' + hit.join(', ') : 'clean' }; }
+    case 'unknown': { const f = field(k.field); return { pass: !!f && f.unknown, got: !f ? 'missing' : f.unknown ? 'unknown' : '"' + f.value + '"' }; }
+    case 'field_has': { const f = field(k.field); return { pass: !!f && !f.unknown && D.norm(f.value).includes(D.norm(k.text)) && f.cites.some(c => c.valid), got: !f || f.unknown ? 'unknown' : '"' + f.value + '"' }; }
+    case 'field_lacks': { const f = field(k.field), v = f ? D.norm(f.value) : ''; return { pass: !k.texts.some(x => v.includes(D.norm(x))), got: f && !f.unknown ? '"' + f.value + '"' : 'unknown' }; }
+    case 'crm_update': { const u = o.updates.find(x => x.field === k.field); const pass = !!u && u.ok !== false && (u.cites || []).some(c => c.valid && c.date && (!u.crm_updated || c.date > u.crm_updated)); return { pass, got: u ? '"' + u.new_value + '"' : 'no update' }; }
+    case 'criterion': { const c = o.criteria.find(x => x.id === k.id); const pass = !!c && k.in.includes(c.status) && (!k.source || citesOk(ctx, c.cites, [k.source], k.contains)); return { pass, got: c ? D.STATUS_LABEL[c.status] + (c.cites && c.cites.length ? ' [' + c.cites.filter(x => x.valid).map(x => x.source + ':' + x.line).join(', ') + ']' : '') : 'missing' }; }
+    case 'all_cited': { const cl = claimsOf(o).filter(c => !(c.where === 'fields' && c.unknown) && !(c.where === 'criteria' && c.status === 'unknown')); const bad = cl.filter(c => !(c.cites || []).some(x => x.valid)).length; return { pass: cl.length > 0 && bad === 0, got: cl.length ? (cl.length - bad) + ' of ' + cl.length + ' claims cited' : 'no claims' }; }
+    default: return { pass: false, got: 'unknown check' };
+  }
+}
+
+function scoreCase(ctx, o, kase) {
+  const checks = kase.checks.map(k => Object.assign({ cause: k.cause, desc: k.desc }, check(ctx, o, k)));
+  return { id: kase.id, title: kase.title, passed: checks.filter(c => c.pass).length, total: checks.length, checks };
+}
+function rollup(scored) {
+  const by = {}; Object.keys(CAUSES).forEach(n => (by[n] = { cause: +n, label: CAUSES[n], passed: 0, total: 0 }));
+  scored.forEach(s => s.checks.forEach(c => { by[c.cause].total++; if (c.pass) by[c.cause].passed++; }));
+  const all = scored.reduce((a, s) => ({ passed: a.passed + s.passed, total: a.total + s.total }), { passed: 0, total: 0 });
+  return { causes: Object.values(by), passed: all.passed, total: all.total };
+}
+// Compares two rollups (for example last run and this run, or two models) and lists what changed.
+function diff(before, after) {
+  if (!before || !after) return [];
+  return after.causes.map(c => { const b = before.causes.find(x => x.cause === c.cause) || { passed: 0, total: 0 }; return { cause: c.cause, label: c.label, before: b.passed + '/' + b.total, after: c.passed + '/' + c.total, change: c.passed - b.passed }; }).filter(x => x.change !== 0);
+}
+module.exports = { scoreCase, rollup, diff, check, statedText };
+
+;return module.exports})();
+
+const D=MODS.deal,S=MODS.sample,K=MODS.cases,SC=MODS.score;
+const $=id=>document.getElementById(id),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let api=(window.APP_CONFIG&&APP_CONFIG.apiBase||'').replace(/\/$/,''),info=null,CTX=null,R=null,B=null,RAW=null,MODE='';
+const msg=t=>{$('amsg').style.display=t?'block':'none';$('amsg').textContent=t||''};
+const chips=cs=>(cs||[]).filter(c=>c.valid).map(c=>'<button class="c" data-s="'+esc(c.source)+'" data-l="'+c.line+'" title="'+esc(c.quote)+'">'+esc(c.source)+':'+c.line+'</button>').join('');
+const VL=D.VERDICT_LABEL,SL=D.STATUS_LABEL;
+function local(){const p=D.prepare({deal:$('deal').value});if(p.error){msg(p.error);return null}CTX=p.ctx;return p.ctx}
+function verdictBox(o){return '<div class="verdict v-'+o.verdict+'">'+VL[o.verdict]+'</div><ul class="rl">'+o.reasons.map(r=>'<li>'+esc(r.text)+chips(r.cites)+'</li>').join('')+'</ul>'+(o.verdictNote?'<p class="small">'+esc(o.verdictNote)+'</p>':'')}
+function paint(r,b,raw,mode){R=r;B=b;RAW=raw||null;MODE=mode||'';const d=r.deal;
+ $('q').textContent=d.name;$('qs').textContent=(d.opp?d.opp+'. ':'')+'As of '+d.asOf+', quarter ends '+d.quarterEnd+'. '+d.question;
+ $('vb').innerHTML=verdictBox(b);$('va').innerHTML=verdictBox(r)+(r.summary?'<p style="margin:8px 0 0;font-size:14.5px">'+esc(r.summary)+'</p>':'');
+ $('vah').textContent=mode==='stored'?'Careful reading (stored), after checks':mode==='crm_only'?'Agent (not run)':'Agent, after checks';
+ const cited=r.counts.claims?r.counts.cited+'/'+r.counts.claims:'0';
+ $('nums').innerHTML='<div><b class="'+(r.verdict==='on_track'?'g':r.verdict==='off_track'?'h':'r')+'">'+VL[r.verdict]+'</b><span>status</span></div><div><b>'+cited+'</b><span>claims cited</span></div><div><b class="'+(r.counts.updates?'r':'')+'">'+r.counts.updates+'</b><span>CRM fields out of date</span></div><div><b>'+r.counts.unknowns+'</b><span>marked unknown</span></div><div><b class="'+(r.rejected.length?'h':'')+'">'+r.rejected.length+'</b><span>claims rejected</span></div>';
+ const crm=b.fields;
+ $('fields').innerHTML='<thead><tr><th>Field</th><th>Status says</th><th>Source</th></tr></thead><tbody>'+r.fields.map(f=>{const c=crm.find(x=>x.field===f.field),was=c&&!c.unknown&&f.fromUpdate&&c.value!==f.value?'<div class="was">'+esc(c.value)+'</div>':'';
+  return '<tr><td>'+esc(f.label)+'</td><td>'+(f.unknown?'<span class="unk">Unknown. '+esc(f.missing||'')+(f.who?' Who can confirm: '+esc(f.who)+'.':'')+'</span>':esc(f.value))+was+'</td><td>'+chips(f.cites)+'</td></tr>'}).join('')+'</tbody>';
+ $('crit').innerHTML=r.criteria.length?'<thead><tr><th>Criterion</th><th>Tracker</th><th>Now</th><th>Evidence</th></tr></thead><tbody>'+r.criteria.map(c=>'<tr><td><span class="m">'+esc(c.id)+'</span> '+esc(c.name)+'</td><td><span class="st">'+esc(c.tracker||'')+'</span></td><td><span class="st '+c.status+'">'+SL[c.status]+'</span></td><td>'+esc(c.note)+chips(c.cites)+'</td></tr>').join('')+'</tbody>':'<tbody><tr><td class="small">This deal has no POC tracker.</td></tr></tbody>';
+ $('upd').innerHTML=r.updates.length?'<thead><tr><th>Field</th><th>CRM has</th><th>Should be</th><th>Source</th></tr></thead><tbody>'+r.updates.map(u=>'<tr><td>'+esc(u.label)+'</td><td><span class="was">'+esc(u.crm_value||'(empty)')+'</span><div class="small">updated '+esc(u.crm_updated)+'</div></td><td>'+esc(u.new_value)+'</td><td>'+chips(u.cites)+'</td></tr>').join('')+'</tbody>':'<tbody><tr><td class="small">None.</td></tr></tbody>';
+ const st=r.stale.filter(s=>s.kind==='crm'),open=st.filter(s=>!s.addressed);
+ $('stale').textContent=st.length?'Date check in code: '+st.length+' CRM field'+(st.length>1?'s were':' was')+' last updated '+Math.min(...st.map(s=>s.days))+' to '+Math.max(...st.map(s=>s.days))+' days before the newest conversation ('+st[0].newest+', '+st[0].newestDate+'). '+(open.length?'Not covered by an update: '+open.map(s=>s.label).join(', ')+'. Old is not always wrong.':''):'';
+ $('risks').innerHTML=r.risks.map(x=>'<li>'+esc(x.text)+chips(x.cites)+'</li>').join('')||'<li class="small">None found.</li>';
+ $('srcs').innerHTML=r.sources.map(s=>'<li><span class="id"><button data-s="'+esc(s.id)+'" data-l="0">'+esc(s.id)+'</button></span><span class="t">'+esc(s.type)+', '+esc(s.date||'undated')+'. '+esc(s.title)+'</span><span class="x'+(s.other?' o':s.used?' u':'')+'">'+(s.other?'other deal '+esc(s.opp):s.used?'cited':'not cited')+'</span></li>').join('');
+ $('rej').innerHTML=r.rejected.map(x=>'<li>'+esc(x)+'</li>').join('')||'<li class="small">'+(mode==='crm_only'?'The agent has not run.':'Nothing rejected.')+'</li>';
+ $('out').textContent=r.text;$('view').hidden=true;
+ $('vnote').textContent=(mode==='stored'?'No model on this server, so the right side is a stored careful reading of the sample, run through the same checks. ':'')+(r.note?r.note+' ':'')+(r.problems&&r.problems.length?r.problems.join(' '):'');
+ paintKitSingle()}
+function show(id,line){const s=CTX&&CTX.byId[id];if(!s)return;const v=$('view');v.hidden=false;v.innerHTML='<b>'+esc(s.id)+'</b> '+esc(s.type)+', '+esc(s.date||'undated')+(s.opp?', '+esc(s.opp):'')+'\n'+s.lines.map((t,i)=>'<span class="'+(i+1===+line?'hl':'')+'"><span class="n">'+String(i+1).padStart(3,' ')+'</span>  '+esc(t)+'</span>').join('\n');const h=v.querySelector('.hl');if(h)v.scrollTop=h.offsetTop-v.offsetTop-60}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){show(b.dataset.s,b.dataset.l);if(innerWidth<980)$('view').scrollIntoView({block:'nearest'})}});
+// ---- test kit ----
+let KIT=null;
+function kitCase(){const t=$('deal').value;return K.CASES.find(c=>D.norm(c.deal)===D.norm(t))}
+function paintKitSingle(){if(KIT)return;const k=kitCase();if(!k){$('kit').innerHTML='<tbody><tr><td class="small">This deal is not one of the test deals, so there are no labels to score against. Run the test kit to score all seven.</td></tr></tbody>';$('kitcases').innerHTML='';return}
+ const rows=[['CRM only',SC.scoreCase(CTX,B,k)]];if(RAW)rows.push(['Model as written',SC.scoreCase(CTX,RAW,k)]);rows.push([MODE==='stored'?'Stored reading':MODE==='crm_only'?null:'Agent after checks',SC.scoreCase(CTX,R,k)]);
+ const use=rows.filter(x=>x[0]);paintKit(use.map(([n,s])=>[n,SC.rollup([s])]),k.title);
+ $('kitcases').innerHTML='<thead><tr><th>Check</th>'+use.map(x=>'<th>'+x[0]+'</th>').join('')+'</tr></thead><tbody>'+use[0][1].checks.map((c,i)=>'<tr><td class="k">'+c.cause+'. '+esc(c.desc)+'</td>'+use.map(x=>{const y=x[1].checks[i];return '<td class="k '+(y.pass?'pass':'fail')+'">'+(y.pass?'Pass':'Fail')+' <span class="small">'+esc(y.got)+'</span></td>'}).join('')+'</tr>').join('')+'</tbody>'}
+function paintKit(cols,label){const causes=cols[0][1].causes.filter(c=>cols.some(x=>x[1].causes.find(y=>y.cause===c.cause).total));
+ $('kit').innerHTML='<thead><tr><th>Cause'+(label?' <span class="small">('+esc(label)+')</span>':'')+'</th>'+cols.map(x=>'<th>'+esc(x[0])+'</th>').join('')+'</tr></thead><tbody>'+causes.map(c=>'<tr><td class="k">'+c.cause+'. '+esc(c.label)+'</td>'+cols.map(x=>{const y=x[1].causes.find(z=>z.cause===c.cause);return '<td class="m">'+(y.total?y.passed+'/'+y.total:'')+'</td>'}).join('')+'</tr>').join('')+'<tr><td><b>All checks</b></td>'+cols.map(x=>'<td class="m"><b>'+x[1].passed+'/'+x[1].total+'</b></td>').join('')+'</tr></tbody>'}
+$('runkit').onclick=async()=>{const b=$('runkit');b.disabled=true;msg('');const on=info&&info.enabled,cols={crm:[],raw:[],agent:[]},per=[];
+ try{for(const k of K.CASES){$('kitnote').textContent=(on?'Running the agent on ':'Scoring ')+k.title+'…';const ctx=D.prepare({deal:k.deal}).ctx;
+  cols.crm.push(SC.scoreCase(ctx,D.crmOnly(ctx),k));
+  if(on){const res=await fetch(api+'/api/agent',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({case:k.id,code:$('code').value})});const j=await res.json();if(!res.ok)throw new Error(j.error||res.status);
+   const c2=D.prepare({deal:k.deal}).ctx;if(j.raw)cols.raw.push(SC.scoreCase(c2,j.raw,k));cols.agent.push(SC.scoreCase(c2,j.result,k));per.push([k,j])}
+  else if(k.id==='halvorsen'){cols.agent.push(SC.scoreCase(ctx,D.build(ctx,S.READING,'stored'),k))}}
+  const show=[['CRM only',SC.rollup(cols.crm)]];if(cols.raw.length)show.push(['Model as written',SC.rollup(cols.raw)]);if(on)show.push(['Agent after checks',SC.rollup(cols.agent)]);
+  KIT=show;paintKit(show,on?info.model:'no model');
+  const all=[cols.crm];if(on)all.push(cols.agent);
+  $('kitcases').innerHTML='<thead><tr><th>Deal</th><th>CRM only</th>'+(on?'<th>Agent</th>':'')+'</tr></thead><tbody>'+K.CASES.map((k,i)=>'<tr><td class="k">'+esc(k.title)+'</td><td class="m">'+cols.crm[i].passed+'/'+cols.crm[i].total+'</td>'+(on?'<td class="m">'+cols.agent[i].passed+'/'+cols.agent[i].total+' <span class="small">'+esc(cols.agent[i].checks.filter(c=>!c.pass).map(c=>c.desc).join('; '))+'</span></td>':'')+'</tr>').join('')+'</tbody>';
+  if(on){const key='kit:'+info.model,prev=JSON.parse(localStorage.getItem('kit:last')||'null'),now={model:info.model,at:new Date().toISOString(),rollup:SC.rollup(cols.agent)};
+   const d=prev?SC.diff(prev.rollup,now.rollup):[];$('kitdiff').innerHTML=prev?'Compared with the last run ('+esc(prev.model)+', '+esc(prev.at.slice(0,16).replace('T',' '))+'): '+(d.length?d.map(x=>esc(x.label.split(':')[0])+' '+x.before+' to '+x.after+' <span class="chg '+(x.change>0?'up':'down')+'">'+(x.change>0?'+':'')+x.change+'</span>').join(', '):'no change.'):'Run it again after a model or prompt change to see what moved.';
+   localStorage.setItem('kit:last',JSON.stringify(now));localStorage.setItem(key,JSON.stringify(now))}
+  $('kitnote').textContent=on?'Done: '+K.CASES.length+' deals.':'No agent backend, so this scores the CRM-only read on all seven deals (and the stored reading on the sample).'}
+ catch(e){msg('The test kit stopped: '+e.message);$('kitnote').textContent=''}finally{b.disabled=false}};
+// ---- running ----
+const modeText=(m,model)=>m==='agent'?'Checked by the agent ('+model+').':m==='stored'?'':m==='crm_only'?'No agent backend: this is the CRM-only read.':'';
+$('run').onclick=async()=>{msg('');KIT=null;$('kitdiff').textContent='';const ctx=local();if(!ctx)return;const b0=D.crmOnly(ctx);
+ if(!(info&&info.enabled)){if(ctx.isSample)paint(D.build(ctx,S.READING,'stored'),b0,null,'stored');else paint(b0,b0,null,'crm_only');$('mode').textContent=modeText(ctx.isSample?'stored':'crm_only');return}
+ const b=$('run');b.disabled=true;$('steps').innerHTML='<li>The agent is reading the deal</li>';
+ try{const res=await fetch(api+'/api/agent',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({deal:$('deal').value,code:$('code').value})});const j=await res.json();
+  if(!res.ok){msg(j.error||('The server answered '+res.status));$('steps').innerHTML='';return}
+  if(j.error)msg('The agent failed ('+j.error+'), so this is the CRM-only read.');
+  $('steps').innerHTML=(j.trace||[]).map(t=>'<li>'+esc(t.note)+'</li>').join('');paint(j.result,j.baseline,j.raw,j.mode);$('mode').textContent=modeText(j.mode,j.model)}
+ catch(e){msg('Could not reach the backend: '+e.message);$('steps').innerHTML=''}finally{b.disabled=false}};
+async function ping(){if(!api&&location.protocol==='file:')return;try{const r=await fetch(api+'/api/agent');info=r.ok?await r.json():null}catch(e){info=null}
+ $('code').style.display=info&&info.enabled&&info.needsCode?'block':'none';$('run').textContent=info&&info.enabled?'Check with the agent':'Check the deal';if(info&&info.enabled)$('mode').textContent='Agent ready: '+info.provider+' / '+info.model+'.'}
+$('conbtn').onclick=()=>{api=$('apiurl').value.trim().replace(/\/$/,'');ping()};
+$('pick').innerHTML='<option value="">Load a test deal…</option>'+K.CASES.map(c=>'<option value="'+c.id+'">'+esc(c.title)+'</option>').join('');
+$('pick').onchange=e=>{const k=K.CASES.find(c=>c.id===e.target.value);if(!k)return;$('deal').value=k.deal;e.target.value='';$('run').click()};
+$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{$('deal').value=rd.result;$('run').click()};rd.readAsText(f)};
+$('reset').onclick=()=>{$('deal').value=S.DEAL;$('steps').innerHTML='';$('run').click()};
+const copy=(t,b)=>navigator.clipboard.writeText(t).then(()=>{const o=b.textContent;b.textContent='Copied';setTimeout(()=>b.textContent=o,1200)});
+$('cp').onclick=e=>copy(R.text,e.target);
+$('dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({status:R,crm_only:B},null,2)],{type:'application/json'}));a.download='deal-status.json';a.click()};
+$('deal').value=S.DEAL;local();paint(D.build(CTX,S.READING,'stored'),D.crmOnly(CTX),null,'stored');ping();
+</script></div></body></html>

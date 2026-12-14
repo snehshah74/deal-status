@@ -1,0 +1,25 @@
+DEAL: Marlow Bank - cloud posture
+OPPORTUNITY: OPP-3404
+ACCOUNT: Marlow Bank
+SELLER: Brightwall Security
+AS OF: 2026-12-12
+QUARTER ENDS: 2026-12-31
+QUESTION: Is this deal on track to close this quarter?
+
+=== CRM-3404 | crm | 2026-10-28 | OPP-3404 | CRM opportunity record
+Stage: Negotiation | updated 2026-10-28
+Amount: $210,000 | updated 2026-10-20
+Close date: 2026-12-20 | updated 2026-10-28
+Forecast category: Commit | updated 2026-10-28
+Champion: Owen Hart, Head of Cloud Security | updated 2026-09-15
+Economic buyer: Claire Dunn, CISO | updated 2026-09-15
+Budget: $220,000 | updated 2026-10-20
+Next step: Redlines back from legal | updated 2026-10-28
+
+=== CALL-1 | call | 2026-12-11 | OPP-3404 | Check-in call
+[13:00] Jordan Ellis (Brightwall): Thanks for jumping on. I was expecting Owen.
+[13:00] Nadia Brooks (Marlow): Owen left the bank last week. I'm covering his team for now.
+[13:01] Nadia Brooks (Marlow): I have to be direct. We're pausing all new security purchases until the reorg settles.
+[13:02] Nadia Brooks (Marlow): Earliest restart is April. Claire asked me to tell you.
+[13:03] Jordan Ellis (Brightwall): Understood. Can we keep the legal redlines moving in the meantime?
+[13:03] Nadia Brooks (Marlow): Legal has stopped work on it too.

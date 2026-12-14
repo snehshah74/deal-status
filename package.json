@@ -1,0 +1,3 @@
+{ "name": "deal-status", "version": "1.0.0", "private": true, "description": "Cited deal status agent with a test kit for six ways sales agents go wrong",
+  "scripts": { "build": "node build-pages.js", "test": "node test/run.js && node test/agent.js", "eval": "node evals/run.js", "start": "node build-pages.js && node server.js" },
+  "engines": { "node": ">=18" } }

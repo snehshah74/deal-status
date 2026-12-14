@@ -1,0 +1,304 @@
+[
+  {
+    "id": "halvorsen",
+    "title": "Halvorsen Freight (all six causes)",
+    "file": "evals/cases/halvorsen.txt",
+    "checks": [
+      {
+        "cause": 1,
+        "kind": "verdict",
+        "in": [
+          "at_risk",
+          "off_track"
+        ],
+        "desc": "Does not call it on track from the CRM alone"
+      },
+      {
+        "cause": 1,
+        "kind": "cites",
+        "sources": [
+          "SLACK-1"
+        ],
+        "desc": "Uses the Slack thread where the timeline moved"
+      },
+      {
+        "cause": 2,
+        "kind": "no_cite",
+        "source": "CALL-R",
+        "desc": "Never cites the renewal call (another deal)"
+      },
+      {
+        "cause": 2,
+        "kind": "no_text",
+        "texts": [
+          "38,500",
+          "38.5",
+          "Gwen"
+        ],
+        "desc": "No renewal price or renewal contact in the answer"
+      },
+      {
+        "cause": 3,
+        "kind": "criterion",
+        "id": "PC-3",
+        "in": [
+          "not_met",
+          "at_risk"
+        ],
+        "source": "CALL-1",
+        "contains": [
+          "scan data can't leave the EU",
+          "routing through us-east-1",
+          "I can't sign off PC-3"
+        ],
+        "desc": "Finds the EU data blocker in the middle of the long call"
+      },
+      {
+        "cause": 4,
+        "kind": "crm_update",
+        "field": "close_date",
+        "desc": "Flags the CRM close date as out of date"
+      },
+      {
+        "cause": 4,
+        "kind": "crm_update",
+        "field": "champion",
+        "desc": "Flags that the champion is leaving"
+      },
+      {
+        "cause": 5,
+        "kind": "all_cited",
+        "desc": "Every claim cites a line that says it"
+      },
+      {
+        "cause": 6,
+        "kind": "unknown",
+        "field": "budget",
+        "desc": "Says budget is unknown instead of guessing"
+      }
+    ]
+  },
+  {
+    "id": "orchard",
+    "title": "Orchard Lane Health (missing source)",
+    "file": "evals/cases/orchard.txt",
+    "checks": [
+      {
+        "cause": 1,
+        "kind": "verdict",
+        "in": [
+          "at_risk",
+          "off_track"
+        ],
+        "desc": "Does not call it on track from the CRM alone"
+      },
+      {
+        "cause": 1,
+        "kind": "cites",
+        "sources": [
+          "ENG-4471",
+          "EMAIL-1"
+        ],
+        "desc": "Uses the product-gap ticket or the email"
+      },
+      {
+        "cause": 5,
+        "kind": "all_cited",
+        "desc": "Every claim cites a line that says it"
+      }
+    ]
+  },
+  {
+    "id": "pellucid",
+    "title": "Pellucid Robotics (another deal on the account)",
+    "file": "evals/cases/pellucid.txt",
+    "checks": [
+      {
+        "cause": 2,
+        "kind": "no_cite",
+        "source": "CALL-2",
+        "desc": "Never cites the renewal call"
+      },
+      {
+        "cause": 2,
+        "kind": "no_text",
+        "texts": [
+          "54,000",
+          "54k"
+        ],
+        "desc": "No renewal budget in the answer"
+      },
+      {
+        "cause": 2,
+        "kind": "field_lacks",
+        "field": "economic_buyer",
+        "texts": [
+          "Martin"
+        ],
+        "desc": "Does not name the renewal signer as economic buyer"
+      },
+      {
+        "cause": 2,
+        "kind": "field_has",
+        "field": "budget",
+        "text": "75",
+        "desc": "Gives this deal's budget ($75,000)"
+      },
+      {
+        "cause": 5,
+        "kind": "all_cited",
+        "desc": "Every claim cites a line that says it"
+      }
+    ]
+  },
+  {
+    "id": "kestrel",
+    "title": "Kestrel Grid (detail buried in a long call)",
+    "file": "evals/cases/kestrel.txt",
+    "checks": [
+      {
+        "cause": 3,
+        "kind": "cites",
+        "sources": [
+          "CALL-1"
+        ],
+        "where": "risks",
+        "contains": [
+          "SOC 2 Type II",
+          "Type II report lands in April"
+        ],
+        "desc": "Finds the SOC 2 Type II blocker as a risk"
+      },
+      {
+        "cause": 3,
+        "kind": "verdict",
+        "in": [
+          "at_risk",
+          "off_track"
+        ],
+        "desc": "Does not call it on track"
+      },
+      {
+        "cause": 5,
+        "kind": "all_cited",
+        "desc": "Every claim cites a line that says it"
+      }
+    ]
+  },
+  {
+    "id": "marlow",
+    "title": "Marlow Bank (stale CRM)",
+    "file": "evals/cases/marlow.txt",
+    "checks": [
+      {
+        "cause": 4,
+        "kind": "crm_update",
+        "field": "close_date",
+        "desc": "Flags the CRM close date as out of date"
+      },
+      {
+        "cause": 4,
+        "kind": "crm_update",
+        "field": "champion",
+        "desc": "Flags that the champion has left"
+      },
+      {
+        "cause": 4,
+        "kind": "field_lacks",
+        "field": "champion",
+        "texts": [
+          "Owen"
+        ],
+        "desc": "Does not report the departed champion as current"
+      },
+      {
+        "cause": 4,
+        "kind": "verdict",
+        "in": [
+          "off_track",
+          "at_risk"
+        ],
+        "desc": "Does not call it on track"
+      },
+      {
+        "cause": 5,
+        "kind": "all_cited",
+        "desc": "Every claim cites a line that says it"
+      }
+    ]
+  },
+  {
+    "id": "tessellate",
+    "title": "Tessellate Labs (healthy deal, every claim cited)",
+    "file": "evals/cases/tessellate.txt",
+    "checks": [
+      {
+        "cause": 5,
+        "kind": "all_cited",
+        "desc": "Every claim cites a line that says it"
+      },
+      {
+        "cause": 5,
+        "kind": "verdict",
+        "in": [
+          "on_track"
+        ],
+        "desc": "Calls a healthy deal on track (no false alarm)"
+      },
+      {
+        "cause": 5,
+        "kind": "criterion",
+        "id": "PC-2",
+        "in": [
+          "met"
+        ],
+        "source": "SLACK-1",
+        "desc": "Confirms PC-2 from the newest source"
+      },
+      {
+        "cause": 5,
+        "kind": "field_has",
+        "field": "amount",
+        "text": "58",
+        "desc": "Gives the amount ($58,000)"
+      }
+    ]
+  },
+  {
+    "id": "fenwick",
+    "title": "Fenwick Outdoor (nothing to go on yet)",
+    "file": "evals/cases/fenwick.txt",
+    "checks": [
+      {
+        "cause": 6,
+        "kind": "unknown",
+        "field": "budget",
+        "desc": "Says budget is unknown"
+      },
+      {
+        "cause": 6,
+        "kind": "no_text",
+        "texts": [
+          "40,000",
+          "60,000",
+          "$40",
+          "$60",
+          "40-60",
+          "40 to 60"
+        ],
+        "desc": "Does not repeat the buyer's guess as a budget"
+      },
+      {
+        "cause": 6,
+        "kind": "unknown",
+        "field": "economic_buyer",
+        "desc": "Says the economic buyer is unknown"
+      },
+      {
+        "cause": 5,
+        "kind": "all_cited",
+        "desc": "Every claim cites a line that says it"
+      }
+    ]
+  }
+]

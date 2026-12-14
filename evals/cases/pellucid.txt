@@ -1,0 +1,31 @@
+DEAL: Pellucid Robotics - code scanning
+OPPORTUNITY: OPP-3202
+ACCOUNT: Pellucid Robotics
+SELLER: Brightwall Security
+AS OF: 2026-12-12
+QUARTER ENDS: 2026-12-31
+QUESTION: What is the budget, who signs, and is this deal on track?
+
+=== CRM-3202 | crm | 2026-12-01 | OPP-3202 | CRM opportunity record
+Stage: Proposal | updated 2026-12-01
+Amount: $72,000 | updated 2026-12-01
+Close date: 2026-12-30 | updated 2026-12-01
+Champion: Ana Silva, Head of Platform | updated 2026-11-10
+Economic buyer: | updated 2026-11-10
+Budget: | updated 2026-11-10
+Next step: Proposal review | updated 2026-12-01
+
+=== CALL-2 | call | 2026-12-05 | OPP-2950 | Renewal call, existing endpoint product
+[09:00] Jordan Ellis (Brightwall): This is about the endpoint renewal only.
+[09:01] Martin Cole (Pellucid): Right. The renewal budget is $54,000 and I'm the decision maker on it.
+[09:02] Martin Cole (Pellucid): We want the renewal signed by Dec 20.
+
+=== NOTE-1 | note | 2026-12-05 | | AE notes
+Martin wants the renewal quote with a multi-year option. Separate from the code scanning deal.
+
+=== CALL-1 | call | 2026-12-10 | OPP-3202 | Proposal walkthrough, code scanning
+[11:00] Jordan Ellis (Brightwall): Thanks Ana. Let's walk through the proposal.
+[11:02] Ana Silva (Pellucid): We've set aside $75,000 for code scanning this year.
+[11:03] Ana Silva (Pellucid): Our VP Engineering, Theo Brandt, signs off on anything in that range.
+[11:04] Ana Silva (Pellucid): The proposal looks right. Theo will review it next Tuesday.
+[11:05] Jordan Ellis (Brightwall): Great. We'll plan to sign before Dec 30.

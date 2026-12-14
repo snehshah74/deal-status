@@ -1,0 +1,30 @@
+DEAL: Tessellate Labs - secrets scanning
+OPPORTUNITY: OPP-3505
+ACCOUNT: Tessellate Labs
+SELLER: Brightwall Security
+AS OF: 2026-12-12
+QUARTER ENDS: 2026-12-31
+QUESTION: Is this deal on track to close this quarter?
+
+=== CRM-3505 | crm | 2026-12-08 | OPP-3505 | CRM opportunity record
+Stage: Contracting | updated 2026-12-08
+Amount: $58,000 | updated 2026-11-24
+Close date: 2026-12-18 | updated 2026-12-08
+Forecast category: Commit | updated 2026-12-08
+Champion: Mei Tanaka, Staff Engineer | updated 2026-10-12
+Economic buyer: Luis Ortega, VP Engineering | updated 2026-11-24
+Budget: $60,000 | updated 2026-11-24
+Next step: Signature | updated 2026-12-08
+
+=== POC-3505 | poc | 2026-12-01 | OPP-3505 | POC success criteria tracker
+PC-1 | Scan 180 repositories in under 2 hours | owner: Mei Tanaka | status: met | updated 2026-11-28
+PC-2 | Block pushes that contain live cloud keys | owner: Mei Tanaka | status: met | updated 2026-12-01
+
+=== EMAIL-1 | email | 2026-12-10 | OPP-3505 | Luis Ortega to Jordan Ellis: order form
+Hi Jordan,
+The order form for $58,000 is approved on our side. I'll sign it on Dec 16 once finance does its final check.
+Luis
+
+=== SLACK-1 | slack | 2026-12-11 | OPP-3505 | #deal-tessellate (internal channel)
+Sam Okoro, 10:02: Mei confirmed the push blocking held through their release week. No exceptions needed.
+Jordan Ellis, 10:15: Finance check is a formality per Luis. Keeping Dec 18.

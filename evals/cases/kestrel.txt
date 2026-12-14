@@ -1,0 +1,67 @@
+DEAL: Kestrel Grid - cloud posture
+OPPORTUNITY: OPP-3303
+ACCOUNT: Kestrel Grid
+SELLER: Brightwall Security
+AS OF: 2026-12-12
+QUARTER ENDS: 2026-12-31
+QUESTION: Is this deal on track to close this quarter?
+
+=== CRM-3303 | crm | 2026-12-02 | OPP-3303 | CRM opportunity record
+Stage: Negotiation | updated 2026-12-02
+Amount: $130,000 | updated 2026-11-21
+Close date: 2026-12-30 | updated 2026-12-02
+Forecast category: Commit | updated 2026-12-02
+Champion: Ines Moreau, Cloud Security Lead | updated 2026-10-30
+Economic buyer: Paul Grant, CISO | updated 2026-11-21
+Budget: $140,000 | updated 2026-11-21
+Next step: Legal review of the MSA | updated 2026-12-02
+
+=== CALL-1 | call | 2026-12-10 | OPP-3303 | Weekly sync (recording transcript)
+[16:00] Sam Okoro (Brightwall): Hi Ines. Usual agenda: scan status, open tickets, then anything from your side.
+[16:00] Ines Moreau (Kestrel): Sounds good. Hugo from my team is joining.
+[16:01] Hugo Lind (Kestrel): Hi.
+[16:01] Sam Okoro (Brightwall): Scan status first. All 31 accounts are connected.
+[16:02] Hugo Lind (Kestrel): The two sandbox accounts are still noisy.
+[16:02] Sam Okoro (Brightwall): We can exclude sandboxes from the severity roll-up.
+[16:03] Ines Moreau (Kestrel): Yes, please do that.
+[16:03] Sam Okoro (Brightwall): Done after this call.
+[16:04] Hugo Lind (Kestrel): The Azure subscriptions are next. We have four.
+[16:04] Sam Okoro (Brightwall): Those take about ten minutes each to connect.
+[16:05] Hugo Lind (Kestrel): I'll do them Thursday.
+[16:05] Sam Okoro (Brightwall): Open tickets. There are three.
+[16:06] Sam Okoro (Brightwall): First, the export to CSV drops the tags column.
+[16:06] Hugo Lind (Kestrel): That one annoys our auditors.
+[16:07] Sam Okoro (Brightwall): Fix ships next Wednesday.
+[16:07] Sam Okoro (Brightwall): Second, the dashboard time zone. It now follows the user profile.
+[16:08] Ines Moreau (Kestrel): Confirmed, it looks right for me.
+[16:08] Sam Okoro (Brightwall): Third, the Slack alerts duplicate when a finding reopens.
+[16:09] Hugo Lind (Kestrel): We saw a few of those last week.
+[16:09] Sam Okoro (Brightwall): Engineering has a fix in review.
+[16:10] Ines Moreau (Kestrel): Fine. Not a blocker.
+[16:10] Sam Okoro (Brightwall): Anything from your side?
+[16:11] Ines Moreau (Kestrel): A few small things. Can we get the runbook as a PDF?
+[16:11] Sam Okoro (Brightwall): Yes, I'll send it.
+[16:12] Ines Moreau (Kestrel): And the training session for the SOC team. Is January okay?
+[16:12] Sam Okoro (Brightwall): January works. Pick a week and I'll book it.
+[16:13] Hugo Lind (Kestrel): Second week of January.
+[16:13] Sam Okoro (Brightwall): Booked in my head, invite to follow.
+[16:14] Ines Moreau (Kestrel): Also, legal came back on the paperwork.
+[16:14] Ines Moreau (Kestrel): Our auditors need your SOC 2 Type II report, not Type I. Legal won't sign the MSA without it.
+[16:15] Sam Okoro (Brightwall): We have Type I today. The Type II report lands in April.
+[16:15] Ines Moreau (Kestrel): Then you'll need to talk to Paul about that.
+[16:16] Sam Okoro (Brightwall): Understood. Back to the scan side for a minute.
+[16:16] Sam Okoro (Brightwall): The weekly digest email, is it useful?
+[16:17] Hugo Lind (Kestrel): Yes. The trend chart is the part people read.
+[16:17] Sam Okoro (Brightwall): Good to hear. We can add a per-team version.
+[16:18] Ines Moreau (Kestrel): Later, not now.
+[16:18] Sam Okoro (Brightwall): Okay. The container registry integration?
+[16:19] Hugo Lind (Kestrel): We use ECR only. It's connected.
+[16:19] Sam Okoro (Brightwall): Then nothing to do there.
+[16:20] Hugo Lind (Kestrel): Can the API return findings by tag?
+[16:20] Sam Okoro (Brightwall): Yes, there's a tag filter. I'll send the docs link.
+[16:21] Hugo Lind (Kestrel): Thanks.
+[16:21] Sam Okoro (Brightwall): Last one, the IAM analyzer beta. Want it turned on?
+[16:22] Ines Moreau (Kestrel): Not during change freeze. After Jan 6.
+[16:22] Sam Okoro (Brightwall): Noted.
+[16:23] Ines Moreau (Kestrel): That's all from us.
+[16:23] Sam Okoro (Brightwall): Same time next week.

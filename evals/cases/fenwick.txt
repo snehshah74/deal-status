@@ -1,0 +1,24 @@
+DEAL: Fenwick Outdoor - endpoint security
+OPPORTUNITY: OPP-3606
+ACCOUNT: Fenwick Outdoor
+SELLER: Brightwall Security
+AS OF: 2026-12-12
+QUARTER ENDS: 2026-12-31
+QUESTION: What is the budget, who approves it, and when will this close?
+
+=== CRM-3606 | crm | 2026-12-03 | OPP-3606 | CRM opportunity record
+Stage: Discovery | updated 2026-12-03
+Amount: $50,000 | updated 2026-12-03
+Close date: 2027-03-31 | updated 2026-12-03
+Champion: Ben Achebe, IT Director | updated 2026-12-03
+Economic buyer: | updated 2026-12-03
+Budget: | updated 2026-12-03
+Next step: Second discovery call | updated 2026-12-03
+
+=== CALL-1 | call | 2026-12-09 | OPP-3606 | First discovery call
+[15:00] Jordan Ellis (Brightwall): Thanks Ben. What prompted the look at endpoint tools?
+[15:01] Ben Achebe (Fenwick): We had a phishing incident in October. The board asked for a plan.
+[15:02] Ben Achebe (Fenwick): We haven't talked budget internally yet.
+[15:02] Ben Achebe (Fenwick): I'd guess tools like this run forty to sixty thousand, but that's not a number from us.
+[15:03] Ben Achebe (Fenwick): I don't know who signs yet. It depends on how finance classifies it.
+[15:04] Ben Achebe (Fenwick): No timeline yet either. Let's talk again after the board meeting.

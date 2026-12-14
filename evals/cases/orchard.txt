@@ -1,0 +1,33 @@
+DEAL: Orchard Lane Health - vulnerability management
+OPPORTUNITY: OPP-3101
+ACCOUNT: Orchard Lane Health
+SELLER: Brightwall Security
+AS OF: 2026-12-12
+QUARTER ENDS: 2026-12-31
+QUESTION: Is this deal on track to close this quarter?
+
+=== CRM-3101 | crm | 2026-11-30 | OPP-3101 | CRM opportunity record
+Stage: Negotiation | updated 2026-11-30
+Amount: $96,000 | updated 2026-11-18
+Close date: 2026-12-19 | updated 2026-11-30
+Forecast category: Commit | updated 2026-11-30
+Champion: Leah Turner, IT Security Manager | updated 2026-10-14
+Economic buyer: Raj Patel, CIO | updated 2026-11-02
+Budget: $100,000 approved for FY27 security tooling | updated 2026-11-18
+Next step: Send order form | updated 2026-11-30
+
+=== POC-3101 | poc | 2026-11-25 | OPP-3101 | POC success criteria tracker
+PC-1 | Agentless scan of 600 Windows servers | owner: Leah Turner | status: met | updated 2026-11-20
+PC-2 | Weekly risk report for the CIO | owner: Leah Turner | status: met | updated 2026-11-25
+
+=== ENG-4471 | ticket | 2026-12-08 | OPP-3101 | Product gap ticket
+Customer: Orchard Lane Health
+Request: SCIM user provisioning for Azure AD.
+Status: Not on the roadmap this quarter.
+Impact: Leah says this blocks go-live. Their IT policy requires automated deprovisioning.
+
+=== EMAIL-1 | email | 2026-12-09 | OPP-3101 | Leah Turner to Jordan Ellis: SCIM
+Hi Jordan,
+Following up on the provisioning question. We can't sign until SCIM is supported or you can commit to a date.
+Raj agrees. Happy to talk options.
+Leah
